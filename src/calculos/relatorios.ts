@@ -1,6 +1,6 @@
 // Cálculos dos Relatórios. O mensal/histórico espelha o relatório do site antigo; os de abertos e a
 // lista de campo partem da fila de hoje (não dependem do período).
-import { CATEGORIA_RISCO, diasExecucao, FAIXAS, faixa, media, mediana, situacao } from '@/dados/regras'
+import { diasExecucao, FAIXAS, faixa, media, mediana, situacao } from '@/dados/regras'
 import type { Base, Saida, Servico } from '@/dados/tipos'
 import { PRAZO_DIAS } from '@/config'
 import { filtrarLugar, noIntervalo, type Filtros, type Intervalo } from '@/filtros/filtros'
@@ -772,5 +772,5 @@ export function listaCampo(
       .sort((x, y) => compararTexto(x.nome, y.nome)),
   }))
   regioes.sort((a, b) => b.total - a.total || compararTexto(a.nome, b.nome))
-  return { regioes, total: escolhidos.length, risco: escolhidos.filter((i) => i.servico.categoria === CATEGORIA_RISCO).length }
+  return { regioes, total: escolhidos.length, risco: escolhidos.filter((i) => i.servico.riscoEletrico).length }
 }

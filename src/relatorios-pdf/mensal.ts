@@ -2,7 +2,7 @@
 import { FAIXAS_ESPERA } from '@/calculos/panorama'
 import { fraseAbertosHoje, type GrupoMensal, type RelatorioMensal } from '@/calculos/relatorios'
 import { PRAZO_DIAS } from '@/config'
-import { CATEGORIA_RISCO, FAIXAS } from '@/dados/regras'
+import { FAIXAS } from '@/dados/regras'
 import { formatarDia, formatarDiaCurto, rotuloMes } from '@/lib/datas'
 import { decimal, numero, pct } from '@/lib/formato'
 import { COR_ESPERA_PDF, COR_FAIXA_MENSAL_PDF, TEXTO_ESCURO_ESPERA, TEXTO_ESCURO_FAIXA_MENSAL } from '@/lib/cores'
@@ -283,7 +283,7 @@ export function desenharMensal(f: Folha, r: RelatorioMensal, obs: string) {
             (xc, wc) => {
               const linhas: LinhaTabela[] = r.categorias.map((c) => ({
                 celulas: [
-                  { trechos: [...(c.nome === CATEGORIA_RISCO ? [{ t: '', icone: 'raio' as const }] : []), { t: c.nome }] },
+                  { trechos: [{ t: c.nome }] },
                   numero(c.total),
                   pct(c.total, r.total),
                   abertos(c.abertos),

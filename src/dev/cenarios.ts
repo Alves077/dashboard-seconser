@@ -63,7 +63,7 @@ const CATEGORIAS: [string, string][] = [
   ['Braço ou luminária', 'Braço caído/solto/virado, luminária pendurada, globo quebrado, recolocar braço retirado'],
   ['Poste', 'Poste danificado, risco de queda, troca, remoção (inclui madeira)'],
   ['Direcionamento / ofuscamento', 'Luz virada para janela/casa/lugar errado, ajuste de foco, luz intrusa'],
-  ['Fiação e risco elétrico', 'Fio exposto/solto, curto, choque, estrutura energizada, furto de fios'],
+  ['Fiação elétrica', 'Fio solto/partido/exposto, emenda, curto, furto de fios (perigo a pessoas vai na marca de risco elétrico)'],
   ['Caixa de passagem / quadro', 'Tampa quebrada ou faltando, quadro de luz aberto'],
   ['Implantação de iluminação', 'Ponto novo onde não há luz (poste/braço/refletor novo), ou poste sem braço que nunca teve'],
   ['Modernização ou reforço', 'Pedido de troca para LED ou aumento de potência, sem defeito'],
@@ -164,6 +164,8 @@ interface Pedido {
   rua: string | null
   tipoLocal: string | null
   local: string | null
+  /** risco elétrico (marca do tratamento, 30/11/2026) */
+  risco?: boolean
   /** [saída, retorno|null] em ordem */
   saidas: [Dia, Dia | null][]
 }
@@ -229,7 +231,7 @@ export function gerarCenario(cenario: Cenario, hoje: Dia): DadosCenario {
     novo({ saidas: [[hoje - 20, hoje - 19]], categoria: 'Poste', bairro: 'Icaraí', regiao: 'Praias da Baía', origem: 'Cidadão', origemDetalhe: null })
     novo({ saidas: [[hoje - 2, null]], categoria: 'Lâmpada apagada', bairro: 'Fonseca', regiao: 'Norte', origem: 'Regional', origemDetalhe: 'Regional Norte' })
     novo({
-      saidas: [[hoje - 12, null]], categoria: 'Fiação e risco elétrico', bairro: 'Muriqui', regiao: 'Leste',
+      saidas: [[hoje - 12, null]], categoria: 'Fiação elétrica', risco: true, bairro: 'Muriqui', regiao: 'Leste',
       origem: 'Vereador', origemDetalhe: 'Indicação legislativa', vereador: VEREADORES[2],
     })
   } else if (cenario !== 'vazio') {
@@ -350,6 +352,7 @@ export function gerarCenario(cenario: Cenario, hoje: Dia): DadosCenario {
         tipo_local: p.tipoLocal,
         local: p.local,
         logradouro_norm: p.rua,
+        risco_eletrico: p.risco ?? p.categoria === 'Fiação elétrica',
       }),
     )
 

@@ -72,6 +72,7 @@ export function montarBase(
         vereadorId: num(l.vereador_id),
         vereador: txt(l.vereador),
         led: bool(l.resolvido_por_led),
+        riscoEletrico: bool(l.risco_eletrico),
         rua: txt(l.logradouro_norm),
         tipoLocal: txt(l.tipo_local),
         // no retrato CSV, "local" é o campo restrito antigo: só vale como espaço público junto com o tipo

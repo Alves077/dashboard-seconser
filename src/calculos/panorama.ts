@@ -3,7 +3,6 @@
 //                 categoria e origem; NÃO depende do período (um pedido de fevereiro parado ainda está na fila).
 //   NO PERÍODO  — saídas dentro do período escolhido (por data de saída ou de retorno).
 import {
-  CATEGORIA_RISCO,
   quemDe,
   diasEmAberto,
   diasExecucao,
@@ -53,7 +52,7 @@ export function calcularAgora(servicos: Servico[], hoje: Dia) {
     const dias = diasEmAberto(u, hoje)
     itens.push({ servico: s, saida: u, dias })
     if (situacao(u, hoje) === 'atraso') atraso++
-    if (s.categoria === CATEGORIA_RISCO) risco++
+    if (s.riscoEletrico) risco++
     espera[FAIXAS_ESPERA.findIndex((f) => dias <= f.max)]++
   }
   itens.sort((a, b) => b.dias - a.dias)

@@ -3,14 +3,14 @@
 import { Toggle } from '@base-ui/react/toggle'
 import { ToggleGroup } from '@base-ui/react/toggle-group'
 import { clsx } from 'clsx'
-import { ArrowLeft, Zap } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { useMemo, useState, type ReactNode } from 'react'
 import { EstadoVazio } from '@/componentes/estados/Estados'
 import { FotoVereador } from '@/componentes/ui/FotoVereador'
 import { Card, CabecalhoCard } from '@/componentes/ui/Card'
 import type { LinhaQuebra } from '@/calculos/panorama'
 import { useBase } from '@/dados/consultas'
-import { CATEGORIA_RISCO, SEM_VEREADOR } from '@/dados/regras'
+import { SEM_VEREADOR } from '@/dados/regras'
 import { useFiltros } from '@/filtros/useFiltros'
 import { corRegiao } from '@/lib/cores'
 import { compararTexto, decimal, numero, pct, pctCurto } from '@/lib/formato'
@@ -308,8 +308,7 @@ export function Categorias({ linhas, medida }: { linhas: LinhaQuebra[]; medida: 
       apoio={apoioDe(l, medida)}
       ativo={filtros.categoria === l.nome}
       aoTocar={() => alternar(l.nome)}
-      corBarra={l.nome === CATEGORIA_RISCO ? 'bg-risco' : 'bg-s1'}
-      icone={l.nome === CATEGORIA_RISCO ? <Zap aria-hidden className="size-3.5 shrink-0 text-risco-texto" /> : undefined}
+      corBarra="bg-s1"
     />
   )
   return (

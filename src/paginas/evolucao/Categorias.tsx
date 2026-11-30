@@ -4,11 +4,9 @@
 // pesaria igual. Mais pedidos não é bom nem ruim: a diferença fica em tinta neutra, com ▲/▼.
 // Em "todo o período" não há anterior: só a coluna do período.
 import { clsx } from 'clsx'
-import { Zap } from 'lucide-react'
 import { EstadoVazio } from '@/componentes/estados/Estados'
 import { Card, CabecalhoCard } from '@/componentes/ui/Card'
 import type { LinhaCategoria } from '@/calculos/evolucao'
-import { CATEGORIA_RISCO } from '@/dados/regras'
 import { useFiltros } from '@/filtros/useFiltros'
 import { formatarDiaCurto, partes, type Dia } from '@/lib/datas'
 import { compararTexto, decimal, numero } from '@/lib/formato'
@@ -103,7 +101,6 @@ export function Categorias({
                         aria-pressed={ativo}
                         className={clsx('flex items-start gap-1 text-left leading-snug text-ink', ativo && 'font-medium')}
                       >
-                        {l.nome === CATEGORIA_RISCO && <Zap aria-hidden className="mt-0.5 size-3.5 shrink-0 text-risco-texto" />}
                         <span className="line-clamp-2">{l.nome}</span>
                       </button>
                     </th>

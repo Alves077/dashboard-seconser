@@ -1,6 +1,5 @@
 // Os números dos relatórios Em aberto, Executados e Lista de campo, numa base pequena conferida de cabeça
 import { describe, expect, it } from 'vitest'
-import { CATEGORIA_RISCO } from '@/dados/regras'
 import { faixasDaEpoca, listaCampo, relatorioAbertos, relatorioExecutados, variaNaEpoca } from '@/calculos/relatorios'
 import { entre, filtros, HOJE, montarBase } from './base'
 
@@ -9,7 +8,7 @@ describe('Em aberto', () => {
   const base = montarBase([
     { id: 1, idas: [['2026-10-31', null]], rua: 'Rua Moreira César' }, // saiu hoje: 0 dias
     { id: 2, idas: [['2026-10-20', '2026-10-22'], ['2026-10-29', null]], origem: 'Vereador', vereador: 'Fulano' }, // 2ª ida, 2 dias
-    { id: 3, idas: [['2026-09-15', null]], bairro: 'Fonseca', regiao: 'Norte', categoria: CATEGORIA_RISCO }, // 46 dias
+    { id: 3, idas: [['2026-09-15', null]], bairro: 'Fonseca', regiao: 'Norte', categoria: 'Fiação elétrica', riscoEletrico: true }, // 46 dias
     { id: 4, idas: [['2026-10-01', '2026-10-03']], bairro: 'Fonseca', regiao: 'Norte' }, // executado: fora
     { id: 5, idas: [['2026-06-01', null]], bairro: 'Itaipu', regiao: 'Oceânica' }, // 152 dias
   ])
@@ -194,7 +193,7 @@ describe('Lista de campo', () => {
   const base = montarBase([
     { id: 1, idas: [['2026-10-01', null]], lat: -22.9, lng: -43.1, rua: 'Rua A' },
     { id: 2, idas: [['2026-10-10', null]], lat: -22.901, lng: -43.1, rua: 'Rua A' },
-    { id: 3, idas: [['2026-10-29', null]], lat: -22.902, lng: -43.1, rua: 'Rua B', categoria: CATEGORIA_RISCO },
+    { id: 3, idas: [['2026-10-29', null]], lat: -22.902, lng: -43.1, rua: 'Rua B', categoria: 'Fiação elétrica', riscoEletrico: true },
     { id: 4, idas: [['2026-10-05', null]], lat: -22.92, lng: -43.1, rua: 'Rua C' },
     { id: 5, idas: [['2026-10-05', '2026-10-06']], lat: -22.9, lng: -43.1, rua: 'Rua A' }, // executado: fora
   ])

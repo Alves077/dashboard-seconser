@@ -1,6 +1,6 @@
 // Cálculos do Mapa: UM pino por serviço (situação da saída mais recente) — o site antigo punha um
 // pino por saída, e o serviço reaberto aparecia 2–3 vezes no mesmo lugar.
-import { CATEGORIA_RISCO, diasEmAberto, emAberto, situacao, ultimaSaida } from '@/dados/regras'
+import { diasEmAberto, emAberto, situacao, ultimaSaida } from '@/dados/regras'
 import type { Base, Saida, Servico, Situacao } from '@/dados/tipos'
 import { filtrarLugar, intervaloDo, noIntervalo, type Filtros, type Intervalo } from '@/filtros/filtros'
 import { compararTexto } from '@/lib/formato'
@@ -104,7 +104,7 @@ export function calcularMapa(base: Base, f: Filtros, mostrar: Mostrar, hoje: Dia
       saida,
       situacao: sit,
       dias: saida.dataRetorno === null ? diasEmAberto(saida, hoje) : saida.dataRetorno - saida.dataSaida,
-      risco: servico.categoria === CATEGORIA_RISCO,
+      risco: servico.riscoEletrico,
       lat: servico.lat!,
       lng: servico.lng!,
     })

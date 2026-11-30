@@ -57,6 +57,8 @@ export interface Filtros {
   regiao: string | null
   bairro: string | null
   categoria: string | null
+  /** só serviços com risco elétrico (marca do tratamento; URL risco=1) */
+  risco: boolean
   /** quem pediu: Cidadão, Regional, Vereador… */
   origem: string | null
   /** 2º nível da origem (a regional, o vereador…; ver quemDe) — só vale com uma origem escolhida.
@@ -75,6 +77,7 @@ export const FILTROS_PADRAO: Filtros = {
   regiao: null,
   bairro: null,
   categoria: null,
+  risco: false,
   origem: null,
   quem: null,
 }
@@ -100,6 +103,7 @@ export function lerFiltros(p: URLSearchParams): Filtros {
     regiao: p.get('regiao') || null,
     bairro: p.get('bairro') || null,
     categoria: p.get('categoria') || null,
+    risco: p.get('risco') === '1',
     origem: p.get('origem') || null,
     quem: (p.get('origem') && p.get('quem')) || null,
   }
@@ -108,7 +112,7 @@ export function lerFiltros(p: URLSearchParams): Filtros {
 /** Escreve os filtros na URL, mantendo outros parâmetros (ex.: ?servico= da Ficha) */
 export function escreverFiltros(f: Filtros, base: URLSearchParams): URLSearchParams {
   const p = new URLSearchParams(base)
-  for (const k of ['periodo', 'mes', 'de', 'ate', 'por', 'regiao', 'bairro', 'categoria', 'origem', 'quem', 'situacao']) p.delete(k)
+  for (const k of ['periodo', 'mes', 'de', 'ate', 'por', 'regiao', 'bairro', 'categoria', 'risco', 'origem', 'quem', 'situacao']) p.delete(k)
   const per = f.periodo
   if (per.tipo === 'mes') {
     const { ano, mes0 } = partes(diaDaChave(per.mes))
@@ -123,6 +127,7 @@ export function escreverFiltros(f: Filtros, base: URLSearchParams): URLSearchPar
   if (f.regiao) p.set('regiao', f.regiao)
   if (f.bairro) p.set('bairro', f.bairro)
   if (f.categoria) p.set('categoria', f.categoria)
+  if (f.risco) p.set('risco', '1')
   if (f.origem) p.set('origem', f.origem)
   if (f.origem && f.quem) p.set('quem', f.quem)
   return p
@@ -216,15 +221,16 @@ export function intervaloAnterior(i: Intervalo): Intervalo | null {
 
 // ── Aplicar ────────────────────────────────────────────────────────────────
 
-/** Filtros do serviço (lugar, categoria, origem) — sem período e sem situação */
+/** Filtros do serviço (lugar, categoria, risco, origem) — sem período e sem situação */
 export function filtrarLugar(saidas: Saida[], f: Filtros): Saida[] {
-  if (!f.regiao && !f.bairro && !f.categoria && !f.origem) return saidas
+  if (!f.regiao && !f.bairro && !f.categoria && !f.risco && !f.origem) return saidas
   return saidas.filter((s) => {
     const sv = s.servico
     return (
       (!f.regiao || sv.regiao === f.regiao) &&
       (!f.bairro || sv.bairro === f.bairro) &&
       (!f.categoria || sv.categoria === f.categoria) &&
+      (!f.risco || sv.riscoEletrico) &&
       (!f.origem || sv.origem === f.origem) &&
       (!f.quem || quemDe(sv) === f.quem)
     )
@@ -252,6 +258,7 @@ export function contarAtivos(f: Filtros): number {
     (f.regiao ? 1 : 0) +
     (f.bairro ? 1 : 0) +
     (f.categoria ? 1 : 0) +
+    (f.risco ? 1 : 0) +
     (f.origem ? 1 : 0) +
     (f.quem ? 1 : 0)
   )

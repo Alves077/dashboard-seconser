@@ -68,8 +68,9 @@ export const ROTULO_SITUACAO: Record<Situacao, string> = {
   atraso: 'Em atraso',
 }
 
-/** Categoria revisada que conta como risco elétrico (DESIGN.md: destaque nos abertos) */
-export const CATEGORIA_RISCO = 'Fiação e risco elétrico'
+/** Rótulo do destaque de risco elétrico (DESIGN.md: destaque nos abertos). Desde 30/11/2026 o risco é a marca do
+ *  serviço (servico.riscoEletrico), em qualquer categoria; a categoria 7 virou só "Fiação elétrica". */
+export const ROTULO_RISCO = 'Risco elétrico'
 
 /** Pedido de vereador sem o nome identificado (Indicação da Câmara que não achamos no siscam) */
 export const SEM_VEREADOR = 'Sem vereador identificado'

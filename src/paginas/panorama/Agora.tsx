@@ -5,7 +5,7 @@ import { useMemo, useState } from 'react'
 import { Card } from '@/componentes/ui/Card'
 import { SeloRisco, SeloSituacao } from '@/componentes/ui/SeloSituacao'
 import { FAIXAS_ESPERA, type calcularAgora, type ItemFila } from '@/calculos/panorama'
-import { CATEGORIA_RISCO, situacao } from '@/dados/regras'
+import { situacao } from '@/dados/regras'
 import { ehPeriodoPadrao } from '@/filtros/filtros'
 import { useFiltros } from '@/filtros/useFiltros'
 import { formatarDia, type Dia } from '@/lib/datas'
@@ -178,7 +178,7 @@ export function Agora({ agora, hoje }: { agora: ReturnType<typeof calcularAgora>
   const [faixa, setFaixa] = useState<number | null>(null)
   const daFaixa = faixa === null ? agora.itens : agora.itens.filter((it) => faixaDe(it.dias) === faixa)
   const lista = daFaixa.slice(0, mais ? 15 : 5)
-  const soRisco = filtros.categoria === CATEGORIA_RISCO
+  const soRisco = filtros.risco
   // filtros ligados que este bloco não usa — dito na tela para ninguém achar que o filtro falhou
   const ignorados = ehPeriodoPadrao(filtros.periodo) ? [] : ['O período']
 
@@ -213,13 +213,13 @@ export function Agora({ agora, hoje }: { agora: ReturnType<typeof calcularAgora>
                   type="button"
                   onClick={() => {
                     direcaoDaTroca('volta')
-                    mudar({ categoria: null })
+                    mudar({ risco: false })
                   }}
                   className="pressionavel -mx-2 flex min-h-9 items-center gap-2 rounded-md bg-risco/12 px-2 text-left text-risco-texto hover:bg-risco/20"
                 >
                   <ArrowLeft aria-hidden className="size-4 shrink-0" />
                   <span>
-                    Só risco elétrico · <span className="underline underline-offset-4">voltar para todas as categorias</span>
+                    Só risco elétrico · <span className="underline underline-offset-4">voltar para todos os serviços</span>
                   </span>
                 </button>
               ) : (
@@ -227,7 +227,7 @@ export function Agora({ agora, hoje }: { agora: ReturnType<typeof calcularAgora>
                   type="button"
                   onClick={() => {
                     direcaoDaTroca('entra')
-                    mudar({ categoria: CATEGORIA_RISCO })
+                    mudar({ risco: true })
                   }}
                   disabled={agora.risco === 0}
                   className="pressionavel -mx-2 flex min-h-9 items-center gap-2 rounded-md px-2 text-risco-texto hover:bg-risco/10 disabled:opacity-60"
@@ -307,7 +307,7 @@ export function Agora({ agora, hoje }: { agora: ReturnType<typeof calcularAgora>
                       {/* celular: selo embaixo, para o nome da categoria caber */}
                       <SeloSituacao situacao={situacao(saida, hoje)} texto={diasEspera(d)} className="mt-1 sm:hidden" />
                     </span>
-                    {servico.categoria === CATEGORIA_RISCO && <SeloRisco className="max-sm:hidden" />}
+                    {servico.riscoEletrico && <SeloRisco className="max-sm:hidden" />}
                     <SeloSituacao situacao={situacao(saida, hoje)} texto={diasEspera(d)} className="max-sm:hidden" />
                     <ChevronRight aria-hidden className="size-4 shrink-0 text-ink-3 transition-transform duration-150 group-hover:translate-x-0.5" />
                   </button>

@@ -33,6 +33,7 @@ export function montarBase(moldes: Molde[]): Base {
       vereadorId: null,
       vereador: null,
       led: false,
+      riscoEletrico: false,
       rua: null,
       tipoLocal: null,
       local: null,

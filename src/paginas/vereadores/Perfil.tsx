@@ -14,7 +14,7 @@ import { Card, CabecalhoCard } from '@/componentes/ui/Card'
 import { FotoVereador } from '@/componentes/ui/FotoVereador'
 import { SeloRisco, SeloSituacao } from '@/componentes/ui/SeloSituacao'
 import { ehIndicacao, type ContaNome, type PerfilVereador } from '@/calculos/vereadores'
-import { CATEGORIA_RISCO, SEM_VEREADOR, situacao } from '@/dados/regras'
+import { SEM_VEREADOR, situacao } from '@/dados/regras'
 import { useDetalhes } from '@/dados/consultas'
 import { useFiltros } from '@/filtros/useFiltros'
 import { corRegiao } from '@/lib/cores'
@@ -244,7 +244,7 @@ function EmAberto({ p }: { p: PerfilVereador }) {
                     </span>
                   </span>
                   {ehIndicacao(servico) && <SeloIndicacao className="max-sm:hidden" />}
-                  {servico.categoria === CATEGORIA_RISCO && <SeloRisco className="max-sm:hidden" />}
+                  {servico.riscoEletrico && <SeloRisco className="max-sm:hidden" />}
                   <SeloSituacao situacao={situacao(saida, hoje)} texto={diasEspera(d)} className="max-sm:hidden" />
                   <ChevronRight aria-hidden className="size-4 shrink-0 text-ink-3 transition-transform duration-150 group-hover:translate-x-0.5" />
                 </button>

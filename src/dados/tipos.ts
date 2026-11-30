@@ -37,6 +37,9 @@ export interface Servico {
   vereadorId: number | null
   vereador: string | null
   led: boolean
+  /** risco elétrico: perigo atual a pessoas descrito (choque, poste energizado, fio exposto/caído, faísca).
+   *  Marca do tratamento, em qualquer categoria — não é a categoria "Fiação elétrica" (30/11/2026) */
+  riscoEletrico: boolean
   /** rua padronizada no tratamento, sem número (logradouro_norm); agrupar SEMPRE com o bairro ("Rua A" existe em 11) */
   rua: string | null
   /** espaço público onde fica o ponto (praça, praia/orla, escadaria…) — só quando o serviço é DENTRO do lugar */
@@ -120,4 +123,6 @@ export interface LinhaVw {
   tipo_local?: string | null
   local?: string | null
   logradouro_norm?: string | null
+  /** coluna de 30/11/2026 (não existe nos retratos CSV antigos) */
+  risco_eletrico?: boolean | number | string | null
 }

@@ -1,7 +1,7 @@
 // Lista de campo em PDF — a mesma tabela de relatorios/Campo.tsx no papel: cada região começa numa página
 // nova, bairro em destaque, grupos de pedidos próximos (até 300 m) e a coluna de retorno para escrever à mão.
 import type { RegiaoCampo } from '@/calculos/relatorios'
-import { CATEGORIA_RISCO, enderecoCurto, rotuloLugar, situacao } from '@/dados/regras'
+import { enderecoCurto, rotuloLugar, situacao } from '@/dados/regras'
 import type { Detalhe } from '@/dados/tipos'
 import { formatarDiaNoAno, type Dia } from '@/lib/datas'
 import { diasEsperaCurto, numero } from '@/lib/formato'
@@ -56,7 +56,7 @@ export function desenharCampo(f: Folha, regioes: RegiaoCampo[], detalhes: Map<st
             celulas: [
               { trechos: [{ t: String(servico.idColab), peso: 600 }], pilula: saida.ordem > 1 ? `${saida.ordem}ª ida` : undefined },
               {
-                trechos: [...(servico.categoria === CATEGORIA_RISCO ? [{ t: '', icone: 'raio' as const }] : []), { t: servico.categoria ?? 'Sem categoria' }],
+                trechos: [...(servico.riscoEletrico ? [{ t: '', icone: 'raio' as const }] : []), { t: servico.categoria ?? 'Sem categoria' }],
                 abaixo: detalhes ? undefined : lugar,
               },
               ...(detalhes ? [{ trechos: [{ t: d?.endereco ? enderecoCurto(d.endereco) : '—' }], abaixo: lugar }] : []),

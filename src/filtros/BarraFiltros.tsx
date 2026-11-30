@@ -1,3 +1,4 @@
+import { ROTULO_RISCO } from '@/dados/regras'
 import { Drawer } from '@base-ui/react/drawer'
 import { Popover } from '@base-ui/react/popover'
 import { clsx } from 'clsx'
@@ -137,6 +138,7 @@ function FiltrosAtivos({ linha = false }: { linha?: boolean }) {
   if (filtros.regiao) chips.push({ texto: `Região: ${filtros.regiao}`, tirar: () => mudar({ regiao: null }) })
   if (filtros.bairro) chips.push({ texto: `Bairro: ${filtros.bairro}`, tirar: () => mudar({ bairro: null }) })
   if (filtros.categoria) chips.push({ texto: filtros.categoria, tirar: () => mudar({ categoria: null }) })
+  if (filtros.risco) chips.push({ texto: ROTULO_RISCO, tirar: () => mudar({ risco: false }) })
   if (filtros.origem) chips.push({ texto: `Quem pediu: ${filtros.origem}`, tirar: () => mudar({ origem: null }) })
   // o 2º nível da origem não tem seletor (são dezenas de nomes): escolhe-se tocando nas listas; aqui só sai
   if (filtros.quem) chips.push({ texto: filtros.quem, tirar: () => mudar({ quem: null }) })

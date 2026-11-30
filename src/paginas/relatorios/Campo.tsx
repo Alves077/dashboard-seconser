@@ -6,7 +6,7 @@
 import { SeloSituacao } from '@/componentes/ui/SeloSituacao'
 import type { RegiaoCampo } from '@/calculos/relatorios'
 import { Fragment } from 'react'
-import { CATEGORIA_RISCO, enderecoCurto, rotuloLugar, situacao } from '@/dados/regras'
+import { enderecoCurto, rotuloLugar, situacao } from '@/dados/regras'
 import type { Detalhe } from '@/dados/tipos'
 import { formatarDia, formatarDiaNoAno, type Dia } from '@/lib/datas'
 import { diasEspera, diasEsperaCurto, numero } from '@/lib/formato'
@@ -48,7 +48,7 @@ export function ListaCampoFolha({ regioes, detalhes, hoje }: { regioes: RegiaoCa
                             <SeloSituacao situacao={situacao(saida, hoje)} texto={diasEspera(d)} />
                           </div>
                           <p className="mt-1.5 text-[13px] text-ink">
-                            {servico.categoria === CATEGORIA_RISCO && <span aria-hidden>⚡ </span>}
+                            {servico.riscoEletrico && <span aria-hidden>⚡ </span>}
                             {servico.categoria ?? 'Sem categoria'}
                           </p>
                           {detalhes && <p className="text-[12px] text-ink-2">{det?.endereco ? enderecoCurto(det.endereco) : '—'}</p>}
@@ -92,7 +92,7 @@ export function ListaCampoFolha({ regioes, detalhes, hoje }: { regioes: RegiaoCa
                                 <IdServico servico={servico} ordem={saida.ordem} />
                               </td>
                               <td>
-                                {servico.categoria === CATEGORIA_RISCO && <span aria-hidden>⚡ </span>}
+                                {servico.riscoEletrico && <span aria-hidden>⚡ </span>}
                                 {servico.categoria ?? 'Sem categoria'}
                                 {!detalhes && lugar && <span className="block text-[10.5px] text-ink-3">{lugar}</span>}
                               </td>

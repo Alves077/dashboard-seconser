@@ -2,12 +2,12 @@
 // ida não resolveu. Em cima, o tamanho do problema; à esquerda, onde acontece (categoria); à direita,
 // quais serviços (abrem a ficha). Numerador e denominador em serviços.
 import { clsx } from 'clsx'
-import { ArrowRight, ChevronRight, Zap } from 'lucide-react'
+import { ArrowRight, ChevronRight } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { EstadoVazio } from '@/componentes/estados/Estados'
 import { Card, CabecalhoCard } from '@/componentes/ui/Card'
 import { SeloSituacao } from '@/componentes/ui/SeloSituacao'
-import { ehRisco, MINIMO_REABERTURA, situacaoAtual, VOLTA_RAPIDA_DIAS, type Prazo } from '@/calculos/prazo'
+import { MINIMO_REABERTURA, situacaoAtual, VOLTA_RAPIDA_DIAS, type Prazo } from '@/calculos/prazo'
 import type { Saida } from '@/dados/tipos'
 import { useFiltros } from '@/filtros/useFiltros'
 import { formatarDiaCurto } from '@/lib/datas'
@@ -53,7 +53,6 @@ function PorCategoria({ r }: { r: Prazo['retrabalho'] }) {
                 >
                   <span className="min-w-0">
                     <span className={clsx('flex items-start gap-1 text-[13px] leading-snug text-ink', ativo && 'font-medium')}>
-                      {ehRisco(l.nome) && <Zap aria-hidden className="mt-0.5 size-3.5 shrink-0 text-risco-texto" />}
                       <span className="line-clamp-2">{l.nome}</span>
                     </span>
                     <span className="numeros block text-[11px] text-ink-3">
@@ -62,7 +61,7 @@ function PorCategoria({ r }: { r: Prazo['retrabalho'] }) {
                   </span>
                   <span aria-hidden className="h-2.5 w-full rounded-full bg-line/60">
                     <span
-                      className={clsx('block h-full rounded-full', ehRisco(l.nome) ? 'bg-risco' : 'bg-s7')}
+                      className={'block h-full rounded-full bg-s7'}
                       style={{ width: `${l.pct > 0 ? Math.max((l.pct / max) * 100, 2) : 0}%` }}
                     />
                   </span>

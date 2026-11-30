@@ -12,7 +12,7 @@ import { Card } from '@/componentes/ui/Card'
 import { SeloSituacao } from '@/componentes/ui/SeloSituacao'
 import { calcularMapa, OPCOES_MOSTRAR, type Contagem, type DadosMapa, type Mostrar } from '@/calculos/mapa'
 import { useBase } from '@/dados/consultas'
-import { CATEGORIA_RISCO, textoDiasSelo } from '@/dados/regras'
+import { textoDiasSelo } from '@/dados/regras'
 import { useFiltros } from '@/filtros/useFiltros'
 import { corRegiao } from '@/lib/cores'
 import { formatarDiaNoAno } from '@/lib/datas'
@@ -230,7 +230,6 @@ function Painel({ d, mostrar }: { d: DadosMapa; mostrar: Mostrar }) {
             <LinhaPainel
               key={c.nome}
               c={c}
-              icone={c.nome === CATEGORIA_RISCO ? <Zap aria-hidden className="size-3.5 shrink-0 text-risco-texto" /> : undefined}
               ativo={filtros.categoria === c.nome}
               aoTocar={() => mudar({ categoria: filtros.categoria === c.nome ? null : c.nome })}
             />

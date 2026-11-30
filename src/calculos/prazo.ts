@@ -3,7 +3,7 @@
 //                existem para quem VOLTOU (executado): serviço aberto não tem prazo para medir.
 //   AGORA      — atraso da fila de hoje (respeita lugar/categoria/origem, não o período).
 //   MÊS A MÊS  — mini-tendência dos indicadores (13 meses, o atual parcial).
-import { CATEGORIA_RISCO, diasExecucao, media, situacao, ultimaSaida } from '@/dados/regras'
+import { diasExecucao, media, situacao, ultimaSaida } from '@/dados/regras'
 import type { Base, Saida, Servico } from '@/dados/tipos'
 import { PRAZO_DIAS } from '@/config'
 import { filtrarLugar, intervaloAnterior, intervaloDo, noIntervalo, type ContarPor, type Filtros } from '@/filtros/filtros'
@@ -296,8 +296,6 @@ export function calcularPrazo(base: Base, f: Filtros, hoje: Dia) {
 
 export type Prazo = ReturnType<typeof calcularPrazo>
 
-/** Categoria de risco aparece com o raio nas listas */
-export const ehRisco = (nome: string) => nome === CATEGORIA_RISCO
 
 /** Situação atual do serviço (pela saída mais recente) — para a lista de retrabalho */
 export const situacaoAtual = (s: Servico, hoje: Dia) => situacao(ultimaSaida(s.saidas), hoje)

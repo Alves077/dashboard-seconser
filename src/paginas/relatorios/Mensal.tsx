@@ -8,7 +8,7 @@ import { COR_ESPERA, COR_FAIXA_MENSAL, TEXTO_ESCURO_ESPERA, TEXTO_ESCURO_FAIXA_M
 import { FAIXAS_ESPERA } from '@/calculos/panorama'
 import { fraseAbertosHoje, type GrupoMensal, type RelatorioMensal } from '@/calculos/relatorios'
 import { PRAZO_DIAS } from '@/config'
-import { CATEGORIA_RISCO, FAIXAS } from '@/dados/regras'
+import { FAIXAS } from '@/dados/regras'
 import { formatarDia, formatarDiaCurto, rotuloMes, rotuloMesLongo } from '@/lib/datas'
 import { decimal, numero, pct } from '@/lib/formato'
 import { BarraFaixas, IdServico, NumeroFolha, Observacoes, Rolavel, SecaoFolha } from './Folha'
@@ -314,7 +314,6 @@ export function RelatorioMensalFolha({ r, obs, aoMudarObs }: { r: RelatorioMensa
                 {r.categorias.map((c) => (
                   <tr key={c.nome}>
                     <td>
-                      {c.nome === CATEGORIA_RISCO && <span aria-hidden>⚡ </span>}
                       {c.nome}
                     </td>
                     <td className="num">{numero(c.total)}</td>

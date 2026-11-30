@@ -10,7 +10,7 @@ import { useInterface } from '@/componentes/layout/interface'
 import { Botao } from '@/componentes/ui/Botao'
 import { SeloRisco, SeloSituacao } from '@/componentes/ui/SeloSituacao'
 import { useBase, useDetalhes, useFotos } from '@/dados/consultas'
-import { CATEGORIA_RISCO, diasEmAberto, diasExecucao, noPrazo, prazo, rotuloLugar, situacao, ultimaSaida } from '@/dados/regras'
+import { diasEmAberto, diasExecucao, noPrazo, prazo, rotuloLugar, situacao, ultimaSaida } from '@/dados/regras'
 import { useSessao } from '@/dados/sessao'
 import type { Saida, Servico } from '@/dados/tipos'
 import { formatarDia } from '@/lib/datas'
@@ -369,7 +369,7 @@ function Conteudo({ servico }: { servico: Servico }) {
             situacao={sit}
             texto={sit === 'ok' ? undefined : `${sit === 'atraso' ? 'Em atraso' : 'Em atendimento'} · ${diasEspera(diasEmAberto(atual, hoje))}`}
           />
-          {servico.categoria === CATEGORIA_RISCO && sit !== 'ok' && <SeloRisco />}
+          {servico.riscoEletrico && sit !== 'ok' && <SeloRisco />}
           {servico.led && (
             <span className="inline-flex items-center gap-1 rounded-full bg-s1/10 px-2 py-0.5 text-xs font-medium text-ink-2 ring-1 ring-s1/25 ring-inset">
               <Lightbulb aria-hidden className="size-3.5" /> Via modernizada (LED)
