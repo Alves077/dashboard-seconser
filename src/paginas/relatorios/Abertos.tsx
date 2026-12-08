@@ -7,9 +7,11 @@
 // Outra época (7/30/90 dias, este ano, um mês; usuário, 21/10/2026): a abertura e os indicadores contam quem saiu nela e
 // quantos seguem em aberto, e somem as faixas de espera e o "> 30 dias" que a época não deixa acontecer.
 import { clsx } from 'clsx'
+import { Fragment } from 'react'
 import {
   alertaDias,
   faixasDaEpoca,
+  fraseDoDia,
   LONGO,
   MESES_NO_RESUMO,
   NIVEL,
@@ -76,34 +78,19 @@ function TabelaSimples({ titulo, linhas, total, doDia = false }: { titulo: strin
   )
 }
 
-/** "Hoje saíram 75 para a rua: Camboinhas (61), Piratininga (14) e mais 3 em outros 2 bairros." */
+/** "Hoje saíram 90 para a rua; 18 em Serra Grande (20%)." — os lugares um nível abaixo da tabela (ver `fraseDoDia`) */
 function AberturaDoDia({ r }: { r: RelatorioAbertos }) {
-  const nivel = NIVEL[r.nivel]
-  const nomeados = r.lugares.filter((l) => !l.nome.startsWith('Demais (')).slice(0, 3)
-  const resto = r.n - nomeados.reduce((s, l) => s + l.abertos, 0)
-  // no mesmo nível da tabela: regiões, bairros ou ruas (com rua, a tabela soma o resto em "Demais": conta as ruas)
-  const lugaresResto = (r.nivel === 'rua' ? r.atendidos : r.lugares.length) - nomeados.length
-  const partes = nomeados.map((l) => (
-    <span key={l.nome}>
-      {l.nome} (<strong className="font-semibold text-ink">{numero(l.abertos)}</strong>)
-    </span>
-  ))
-  if (resto > 0)
-    partes.push(
-      <span key="resto">
-        mais {numero(resto)} em {lugaresResto === 1 ? nivel.um : `${nivel.varios} ${numero(lugaresResto)} ${nivel.plural}`}
-      </span>,
-    )
   return (
     <>
-      Hoje {r.n === 1 ? 'saiu' : 'saíram'} <strong className="font-semibold text-ink">{numero(r.n)}</strong> para a rua:{' '}
-      {partes.map((p, i) => (
-        <span key={i}>
-          {i > 0 && (i === partes.length - 1 ? ' e ' : ', ')}
-          {p}
-        </span>
-      ))}
-      .
+      {fraseDoDia(r).map((p, i) =>
+        p.forte ? (
+          <strong key={i} className="font-semibold text-ink">
+            {p.t}
+          </strong>
+        ) : (
+          <Fragment key={i}>{p.t}</Fragment>
+        ),
+      )}
     </>
   )
 }

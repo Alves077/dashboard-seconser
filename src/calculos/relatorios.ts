@@ -5,7 +5,7 @@ import type { Base, Saida, Servico } from '@/dados/tipos'
 import { PRAZO_DIAS } from '@/config'
 import { filtrarLugar, noIntervalo, type Filtros, type Intervalo } from '@/filtros/filtros'
 import { distanciaM, RAIO_PERTO_M } from '@/lib/geo'
-import { compararTexto, numero } from '@/lib/formato'
+import { compararTexto, numero, pctCurto } from '@/lib/formato'
 import { abrevMes, chaveMes, diaDaChave, fimDoMes, somarMeses, type ChaveMes, type Dia } from '@/lib/datas'
 import { calcularAgora, FAIXAS_ESPERA, type ItemFila } from './panorama'
 import { FAIXAS_EXEC } from './prazo'
@@ -466,7 +466,53 @@ export function relatorioAbertos(base: Base, f: Filtros, hoje: Dia, saida: Inter
     voltando: itens.filter((it) => it.saida.ordem > 1).length,
     /** quantos lugares do nível de baixo (bairros; ruas quando há um bairro escolhido) */
     atendidos: new Set(itens.map((it) => (nivel === 'rua' ? it.servico.rua || '—' : it.servico.bairro))).size,
+    /** modo "Hoje": onde o dia se concentrou, um nível abaixo da tabela (ver `destaquesDoDia`) */
+    destaques: destaquesDoDia(itens, nivel),
   }
+}
+
+/** Destaque do dia: parte mínima das saídas e quantidade mínima (com 10 saídas, 2 no mesmo bairro não é destaque) */
+export const DESTAQUE_PARTE = 0.15
+export const DESTAQUE_MIN = 5
+
+/**
+ * Modo "Hoje": os lugares que concentraram as saídas do dia, um nível ABAIXO da tabela de distribuição — cidade → bairros,
+ * região → ruas — porque a abertura repetia as três primeiras linhas da tabela logo embaixo (usuário, 08/12/2026). Entra
+ * quem tem pelo menos 15% das saídas e pelo menos 5, até 3, do maior para o menor. Com um bairro escolhido a tabela já é
+ * de ruas: não há nível abaixo, sem destaques.
+ */
+function destaquesDoDia(itens: ItemAberto[], nivel: 'regiao' | 'bairro' | 'rua'): { nome: string; saiu: number }[] {
+  if (nivel === 'rua' || !itens.length) return []
+  const conta = new Map<string, number>()
+  for (const it of itens) {
+    const k = nivel === 'bairro' ? it.servico.rua : it.servico.bairro
+    if (k) conta.set(k, (conta.get(k) ?? 0) + 1)
+  }
+  return [...conta]
+    .filter(([, q]) => q >= DESTAQUE_MIN && q / itens.length >= DESTAQUE_PARTE)
+    .sort((a, b) => b[1] - a[1] || compararTexto(a[0], b[0]))
+    .slice(0, 3)
+    .map(([nome, saiu]) => ({ nome, saiu }))
+}
+
+/**
+ * Abertura do modo "Hoje", igual na tela e no PDF: "Hoje saíram 90 para a rua; 18 em Serra Grande (20%)." Sem lugar em
+ * destaque (dia espalhado), só o total e em quantos lugares: "Hoje saíram 40 para a rua, em 18 bairros."
+ */
+export function fraseDoDia(r: Pick<RelatorioAbertos, 'n' | 'nivel' | 'atendidos' | 'destaques'>): Trecho[] {
+  const p: Trecho[] = [{ t: `Hoje ${r.n === 1 ? 'saiu' : 'saíram'} ` }, { t: numero(r.n), forte: true }, { t: ' para a rua' }]
+  if (r.destaques.length) {
+    p.push({ t: '; ' })
+    r.destaques.forEach((d, i) => {
+      if (i > 0) p.push({ t: i === r.destaques.length - 1 ? ' e ' : ', ' })
+      p.push({ t: numero(d.saiu), forte: true }, { t: ` em ${d.nome} (${pctCurto(d.saiu, r.n)})` })
+    })
+  } else if (r.n > 1) {
+    const [um, varios] = r.nivel === 'rua' ? ['rua', 'ruas'] : ['bairro', 'bairros']
+    p.push({ t: `, em ${numero(r.atendidos)} ${r.atendidos === 1 ? um : varios}` })
+  }
+  p.push({ t: '.' })
+  return p
 }
 
 export type RelatorioAbertos = ReturnType<typeof relatorioAbertos>

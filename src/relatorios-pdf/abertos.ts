@@ -6,6 +6,7 @@
 import {
   alertaDias,
   faixasDaEpoca,
+  fraseDoDia,
   LONGO,
   MESES_NO_RESUMO,
   NIVEL,
@@ -90,7 +91,7 @@ export function desenharAbertos(
     f.paragrafo('Nenhum serviço em aberto com esses filtros.', x, w, { tam: 13, cor: COR.ink2, alinhar: 'centro' })
     return
   }
-  const { grupo, tres, um, varios, plural } = NIVEL[r.nivel]
+  const { grupo, tres } = NIVEL[r.nivel]
   const somaTres = r.tres.reduce((t, l) => t + l.abertos, 0)
   const ultimosMeses = r.meses.slice(-MESES_NO_RESUMO)
   const antes = r.meses.slice(0, -MESES_NO_RESUMO).reduce((t, [, n]) => t + n, 0)
@@ -135,18 +136,9 @@ export function desenharAbertos(
   }
   }
 
-  /** "Hoje saíram 75 para a rua: Camboinhas (61), Piratininga (14) e mais 3 em outros 2 bairros." (como na tela) */
+  /** "Hoje saíram 90 para a rua; 18 em Serra Grande (20%)." (a mesma frase da tela: `fraseDoDia`) */
   function aberturaDoDia(): Trecho[] {
-    const nomeados = r.lugares.filter((l) => !l.nome.startsWith('Demais (')).slice(0, 3)
-    const resto = r.n - nomeados.reduce((s, l) => s + l.abertos, 0)
-    const lugaresResto = (r.nivel === 'rua' ? r.atendidos : r.lugares.length) - nomeados.length
-    // "(61)" inteiro em negrito: o PDF pode quebrar a linha onde o estilo muda, e "( / 61)" ficava partido
-    const partes: Trecho[][] = nomeados.map((l) => [{ t: `${l.nome} ` }, forte(`(${numero(l.abertos)})`)])
-    if (resto > 0) partes.push([{ t: `mais ${numero(resto)} em ${lugaresResto === 1 ? um : `${varios} ${numero(lugaresResto)} ${plural}`}` }])
-    const saida: Trecho[] = [{ t: `Hoje ${r.n === 1 ? 'saiu' : 'saíram'} ` }, forte(numero(r.n)), { t: ' para a rua: ' }]
-    partes.forEach((p, i) => saida.push(...(i > 0 ? [{ t: i === partes.length - 1 ? ' e ' : ', ' }] : []), ...p))
-    saida.push({ t: '.' })
-    return saida
+    return fraseDoDia(r).map((p) => (p.forte ? forte(p.t) : { t: p.t }))
   }
   const linhas = f.quebrar(trechos, w - 27, 12)
   const alto = linhas.length * 12 * 1.625 + 16

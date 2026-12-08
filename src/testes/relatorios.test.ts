@@ -1,6 +1,6 @@
 // Os números dos relatórios Em aberto, Executados e Lista de campo, numa base pequena conferida de cabeça
 import { describe, expect, it } from 'vitest'
-import { faixasDaEpoca, listaCampo, relatorioAbertos, relatorioExecutados, variaNaEpoca } from '@/calculos/relatorios'
+import { faixasDaEpoca, fraseDoDia, listaCampo, relatorioAbertos, relatorioExecutados, variaNaEpoca } from '@/calculos/relatorios'
 import { entre, filtros, HOJE, montarBase } from './base'
 
 describe('Em aberto', () => {
@@ -63,6 +63,31 @@ describe('Em aberto', () => {
     expect(r.n).toBe(2)
     expect(r.epoca).toEqual({ saiu: 3, esperaMin: 0, esperaMax: 6 })
     expect(r.totalCidade).toBe(3)
+  })
+
+  // abertura do "Hoje": lugares um nível abaixo da tabela, com ≥ 15% e ≥ 5 saídas (usuário, 08/12/2026)
+  const doDia = (por: [string, string, number][]) => {
+    let id = 100
+    const b = montarBase(por.flatMap(([bairro, regiao, q]) => Array.from({ length: q }, () => ({ id: id++, idas: [['2026-10-31', null]] as [string, null][], bairro, regiao }))))
+    return relatorioAbertos(b, filtros(), HOJE, entre('2026-10-31', '2026-10-31'))
+  }
+  const texto = (r: Parameters<typeof fraseDoDia>[0]) => fraseDoDia(r).map((p) => p.t).join('')
+
+  it('"Hoje": destaca o bairro que concentrou o dia, não as regiões da tabela', () => {
+    const r = doDia([['Icaraí', 'Praias da Baía', 6], ['Fonseca', 'Norte', 4], ['Itaipu', 'Oceânica', 10]])
+    expect(r.destaques).toEqual([{ nome: 'Itaipu', saiu: 10 }, { nome: 'Icaraí', saiu: 6 }])
+    expect(texto(r)).toBe('Hoje saíram 20 para a rua; 10 em Itaipu (50%) e 6 em Icaraí (30%).')
+  })
+
+  it('"Hoje": abaixo de 5 saídas não destaca, mesmo com parte grande; sem destaque diz em quantos bairros', () => {
+    const r = doDia([['Icaraí', 'Praias da Baía', 4], ['Fonseca', 'Norte', 4]])
+    expect(r.destaques).toEqual([])
+    expect(texto(r)).toBe('Hoje saíram 8 para a rua, em 2 bairros.')
+  })
+
+  it('"Hoje": abaixo de 15% não destaca', () => {
+    const r = doDia([['Icaraí', 'Praias da Baía', 5], ['Fonseca', 'Norte', 30]])
+    expect(r.destaques.map((d) => d.nome)).toEqual(['Fonseca'])
   })
 })
 
