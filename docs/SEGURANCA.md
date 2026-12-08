@@ -62,8 +62,9 @@ Vite prepara o Leaflet na hora). No build de produção isso não acontece.
 ## Limites e cuidados
 
 1. Proteção contra senha vazada (aviso do Supabase, que confere a senha na base do HaveIBeenPwned): só existe no plano
-   Pro, e o projeto usa o gratuito. O aviso do `get_advisors` continua e é esperado. No plano gratuito dá para exigir
-   tamanho mínimo e tipos de caractere na senha, em Authentication → Providers → Email.
+   Pro, e o projeto usa o gratuito. O aviso do `get_advisors` continua e é esperado. No lugar dela, a senha exige no
+   mínimo 10 caracteres, com letra minúscula, letra maiúscula e número (Authentication → Providers → Email; conferido
+   em 08/12/2026).
 2. URLs de redirecionamento do login (Authentication → URL Configuration): é delas que sai o destino do link de
    "nova senha". Devem ter só o endereço do site publicado e `http://localhost:5173`.
 3. Cabeçalhos de segurança: o GitHub Pages não deixa configurar CSP nem bloquear o site dentro de iframe. O site não

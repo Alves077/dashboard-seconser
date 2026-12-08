@@ -679,3 +679,32 @@ Página Serviços e busca rápida:
   90 para a rua; 18 em Serra Grande (20%)." Num dia espalhado fica só o total: "Hoje saíram 40 para a rua, em 18
   bairros." A frase é a mesma na tela e no PDF (`fraseDoDia`). 57 testes.
 - Documentação conferida contra o site: README, DESIGN, PUBLICACAO, SEGURANCA, CONFERENCIA_V2 e este diário.
+
+## Textos mais curtos, segurança e manual da prefeitura (08/12/2026)
+
+- `15e6450`: menos texto explicativo nas telas.
+  - Saiu a frase de abertura do Panorama, do Prazo e da Evolução. Ela repetia os cartões logo abaixo, e a do Prazo era
+    igual à do Panorama. Em Vereadores ficou só a fila de hoje ("Na fila de hoje: 67 pedidos de vereador, 44
+    indicações legislativas"), que não aparece em outro lugar.
+  - Saíram os subtítulos que repetiam o título do cartão ou ensinavam a ler ("Toque numa região para filtrar",
+    "Laranja acima do azul: a fila diminui", "Piores primeiro"), o rodapé da página de Vereadores e a linha "90,8% dos
+    pontos são Lâmpada apagada" do Mapa.
+  - Ficaram mais curtos os textos do Prazo (cabeçalho do bloco, histograma, atraso e retrabalho), os subtítulos de
+    tempo médio e no prazo da Evolução, a abertura de Serviços e as descrições das quatro abas de Relatórios.
+  - Os travessões do texto da tela viraram vírgula, ponto ou parênteses. A frase do relatório passou a "Em aberto
+    hoje: 10, sendo 7 de 2026…", com o teste ajustado.
+  - Ficaram as notas que mudam a leitura do número: a fila de hoje não segue o período, o tempo médio provisório, o
+    "em curso, números ainda mudam", o aviso do Mapa sobre mostrar só os que saíram no período e o "filtro de período
+    não vale nesta página".
+  - O esqueleto de carregamento perdeu a linha que ocupava o lugar da frase de abertura.
+  - Na mesma leva, os comentários do código ficaram só com a data e o motivo de cada decisão.
+- `f82e4b8`:
+  - Auditoria de segurança refeita, depois do pino restrito (11/11) e da marca de risco elétrico (30/11). Nada
+    restrito escapa com a chave pública; o detalhe está no `docs/SEGURANCA.md`.
+  - React Router 8.4 → 8.5.3, por dois alertas do `npm audit` que não atingiam este site (são de renderização no
+    servidor), mas que a atualização resolve. Tipos, 57 testes e build passaram.
+  - Ficha: saiu "Dá para resolver na mesma ida." do "Perto daqui", e o cartão restrito passou a dizer só "Só para a
+    equipe da DIP."
+  - Comparação com o manual da marca da prefeitura (dezembro de 2023): a paleta de dados e de situação já é vizinha
+    da do manual, e o índigo de ação ficou, porque nenhuma cor do manual serve para botão sem conflitar com as cores
+    de situação ou de dado. Detalhe na seção 2 do `DESIGN.md`.
