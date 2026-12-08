@@ -40,7 +40,7 @@
   --c-s6: #008300;
   --c-s7: #4a3aa7;
   --c-s8: #e34948;
-  /* escala ordinal (tempo de espera): uma cor, claro → escuro; validada no método dataviz */
+  /* escala ordinal (tempo de espera): uma cor, claro → escuro; validada com o validador de paleta */
   --c-o1: #86b6ef;
   --c-o2: #5598e7;
   --c-o3: #2a78d6;
@@ -152,7 +152,7 @@
     min-height: 100dvh;
     -webkit-tap-highlight-color: transparent;
   }
-  /* toque sem atraso de 300 ms (mobile-native) */
+  /* toque sem atraso de 300 ms */
   a,
   button,
   input,
@@ -359,7 +359,7 @@ html[data-transicao='gaveta-volta']::view-transition-new(*.gaveta-lista) {
     transform: translateX(-16px);
   }
 }
-/* Movimento reduzido: mais suave, não zero (review-animations, 17/10/2026). Sai o deslizar e o card que muda
+/* Movimento reduzido: mais suave, não zero (17/10/2026). Sai o deslizar e o card que muda
    de altura; fica um esmaecer de 160 ms — sem ele os números trocavam de uma vez, sem pista de que algo mudou. */
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root),
@@ -388,7 +388,7 @@ html[data-transicao='gaveta-volta']::view-transition-new(*.gaveta-lista) {
   }
 }
 
-/* Movimento reduzido: menos e mais suave, não zero (emil-design-eng). Tira deslocamento/escala;
+/* Movimento reduzido: menos e mais suave, não zero. Tira deslocamento/escala;
    fades e trocas de cor continuam. Componentes usam `motion-reduce:` para o resto. */
 @media (prefers-reduced-motion: reduce) {
   .pressionavel:active:not(:disabled),
@@ -428,7 +428,7 @@ html[data-transicao='gaveta-volta']::view-transition-new(*.gaveta-lista) {
   color: var(--c-ink);
   border-bottom-color: var(--c-line);
 }
-/* hover só com mouse: no toque o navegador "prende" o :hover depois do toque (mobile-native) */
+/* hover só com mouse: no toque o navegador "prende" o :hover depois do toque */
 @media (hover: hover) and (pointer: fine) {
   .mapa-tema .leaflet-bar a:hover {
     background: var(--c-page);

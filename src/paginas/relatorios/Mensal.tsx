@@ -99,7 +99,7 @@ export function RelatorioMensalFolha({ r, obs, aoMudarObs }: { r: RelatorioMensa
               <strong className="font-semibold text-ink">{decimal(h.ultimoFechado.pctFora)}%</strong> fora do prazo.
             </>
           )}
-          {/* abertos hoje por ano e mês de registro (usuário, 04/11/2026: em texto, complementando a frase; mês sem aberto fica de fora) */}
+          {/* abertos hoje por ano e mês de registro (04/11/2026: em texto, complementando a frase; mês sem aberto fica de fora) */}
           {h.fila.total > 0 && (
             <>
               {' '}
@@ -241,7 +241,7 @@ export function RelatorioMensalFolha({ r, obs, aoMudarObs }: { r: RelatorioMensa
         </SecaoFolha>
       )}
 
-      {/* histórico, logo depois de "Últimos meses" (a mesma contagem mês a mês; usuário, 20/10/2026 — a faixa de
+      {/* histórico, logo depois de "Últimos meses" (a mesma contagem mês a mês; 20/10/2026 — a faixa de
           execução, que é detalhe, foi para depois): as linhas se cruzando mostram quando a fila cresceu (saiu mais do que voltou) e quando baixou; o estoque (fila
           no fim do mês) é a área cinza por trás — mesma unidade (serviços), mesma escala. Bolinha × quadradinho: o
           papel em preto e branco distingue as duas linhas (tracejado não — no painel ele quer dizer "mês em curso") */}
@@ -272,7 +272,7 @@ export function RelatorioMensalFolha({ r, obs, aoMudarObs }: { r: RelatorioMensa
         </SecaoFolha>
       )}
 
-      {/* qualidade no tempo, depois da quantidade (usuário, 20/10/2026). Antes eram dois gráficos aqui (tempo médio e % fora do prazo), mas
+      {/* qualidade no tempo, depois da quantidade (20/10/2026). Antes eram dois gráficos aqui (tempo médio e % fora do prazo), mas
           sobem e descem juntos: fica o % fora do prazo, a meta oficial (prazo de 5 dias), que um pedido de 300 dias não
           distorce; o tempo médio de cada mês segue na tabela de últimos meses */}
       {h && h.serie.length > 1 && (

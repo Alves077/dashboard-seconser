@@ -47,11 +47,6 @@ export function Categorias({
       <CabecalhoCard
         id="titulo-categorias-ev"
         titulo="Categorias: o que mudou"
-        subtitulo={
-          anterior
-            ? 'Pedidos de cada categoria no período e nos mesmos dias logo antes. O que mais mudou primeiro; toque para filtrar.'
-            : 'Pedidos de cada categoria no período. Toque para filtrar.'
-        }
       />
       <div className="flex flex-1 flex-col px-3 pt-2 pb-3">
         {visiveis.length === 0 ? (

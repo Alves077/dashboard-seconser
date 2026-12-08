@@ -47,7 +47,7 @@ export function useRecarregar() {
 }
 
 /**
- * O site se atualiza sozinho, sem F5 (usuário, 04/11/2026; o trabalho sobe uma carga a cada 30 min). A cada 2 min, só com
+ * O site se atualiza sozinho, sem F5 (04/11/2026; a carga sobe a cada 30 min). A cada 2 min, só com
  * a aba visível, um pedido pequeno (~80 bytes) pergunta qual foi a última carga; se é mais nova que a da base na tela,
  * busca a base de novo por trás — a tela segue com os dados antigos até os novos chegarem, sem esqueleto; filtros, página,
  * ficha aberta e rolagem ficam onde estavam — e avisa. Aba escondida não pergunta nada; ao voltar, pergunta na hora.

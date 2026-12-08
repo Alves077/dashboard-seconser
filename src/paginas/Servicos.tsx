@@ -1,8 +1,7 @@
-// Serviços — "Onde está tal serviço?". Todos os serviços, em aberto e executados, de qualquer data (pedido do usuário,
-// 24/10/2026: a busca rápida mostra poucos; aqui, a lista inteira com uma busca dentro). Só a equipe (PaginaRestrita:
-// fechada por decisão do usuário, 24/10/2026). O período do filtro não vale nesta página (dito na tela); região,
+// Serviços — "Onde está tal serviço?". Todos os serviços, em aberto e executados, de qualquer data (24/10/2026: a busca rápida mostra poucos; aqui, a lista inteira com uma busca dentro). Só a equipe (PaginaRestrita:
+// fechada em 24/10/2026). O período do filtro não vale nesta página (dito na tela); região,
 // bairro, categoria e origem valem. Busca, situação e ordem ficam na URL (?q=…&estado=…&ordem=…), dá para mandar o
-// link; não seguem para as outras páginas (lib/ganchos.ts). Páginas de 50 (1, 2, 3… — usuário, 24/10/2026: "mostrar
+// link; não seguem para as outras páginas (lib/ganchos.ts). Páginas de 50 (1, 2, 3… — 24/10/2026: "mostrar
 // mais" ia empurrando a lista para baixo sem fim). Datas sempre com o ano (a lista vai até 2016).
 import { Toggle } from '@base-ui/react/toggle'
 import { ToggleGroup } from '@base-ui/react/toggle-group'
@@ -297,8 +296,7 @@ function PaginaServicos() {
           {escopo && <span className="text-sm text-ink-2">{escopo}</span>}
         </div>
         <p className="mt-1 text-[13px] text-ink-2">
-          Todos os serviços, em aberto e executados, de qualquer data (o período do filtro não vale nesta página). Toque no número para ver a
-          ficha.
+          Todos os serviços, de qualquer data. O filtro de período não vale nesta página.
         </p>
       </header>
 
@@ -370,8 +368,7 @@ function PaginaServicos() {
                 : `${numero((atual - 1) * POR_PAGINA + 1)}–${numero(Math.min(atual * POR_PAGINA, linhas.length))} de ${plural(linhas.length, 'serviço', 'serviços')}${buscando ? ` para “${consulta.trim()}”` : ''}`}
             </p>
             <p className="text-xs text-ink-3 max-md:hidden">
-              {ordem ? ORDENS.find((o) => o.valor === escreverOrdem(ordem))?.texto : 'As que mais batem com a busca primeiro'} · clique no título da coluna
-              para mudar
+              {ordem ? ORDENS.find((o) => o.valor === escreverOrdem(ordem))?.texto : 'As que mais batem com a busca primeiro'}
             </p>
           </div>
 

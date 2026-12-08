@@ -85,7 +85,7 @@ function StatusDados() {
           // botão da conta; o aviso continua no aria-label e ao tocar)
           <span className="max-[374px]:hidden">há {dias} dias</span>
         ) : null
-        // sem a data por escrito (usuário, 24/10/2026): com 7 páginas no menu e a conta, a barra (no máximo 1280 px de
+        // sem a data por escrito (24/10/2026): com 7 páginas no menu e a conta, a barra (no máximo 1280 px de
         // largura, em qualquer tela) passava do espaço. Dado em dia: só o ícone; a data completa está no aria-label e ao tocar
         }
         {modo === 'local' && <span aria-hidden className="size-1.5 rounded-full bg-andamento" title="Dados locais" />}
@@ -116,7 +116,7 @@ function StatusDados() {
               <div>
                 <dt className="text-xs text-ink-3">Fonte</dt>
                 <dd className="text-ink">
-                  {modo === 'local' ? 'Retrato local do banco (desenvolvimento) — parte restrita liberada' : 'Banco da DIP, sincronizado uma vez por dia'}
+                  {modo === 'local' ? 'Retrato local do banco (desenvolvimento), parte restrita liberada' : 'Banco da DIP, sincronizado uma vez por dia'}
                 </dd>
               </div>
               {impossiveis.length > 0 && (
@@ -209,7 +209,7 @@ export function BarraSuperior() {
           As laterais são 1fr com mínimo do próprio conteúdo: entre 1024 e 1280 px o menu sai um pouco do centro, mas não
           passa por cima de nada */}
       <div className="mx-auto flex h-14 max-w-[1280px] items-center gap-3 px-4 sm:px-6 lg:grid lg:h-16 lg:grid-cols-[1fr_auto_1fr]">
-        <NavLink to={destino('/')} className="flex min-w-0 shrink-0 items-center gap-2.5 justify-self-start" aria-label="Início — Panorama">
+        <NavLink to={destino('/')} className="flex min-w-0 shrink-0 items-center gap-2.5 justify-self-start" aria-label="Início: Panorama">
           <img src={`${import.meta.env.BASE_URL}img/logo-seconser.png`} alt="" className="h-8 w-auto" />
           {/* entre 1024 e 1280 px o menu inteiro + o nome + os botões passavam ~50 px da tela: ali, só o logo */}
           <span className="hidden min-w-0 leading-tight sm:block lg:hidden xl:block">
@@ -226,7 +226,7 @@ export function BarraSuperior() {
               <NavLink
                 to={destino(p.caminho)}
                 end={p.caminho === '/'}
-                title={p.bloqueada ? `${p.pergunta} — parte restrita: entre com a sua conta` : p.pergunta}
+                title={p.bloqueada ? `${p.pergunta} (parte restrita: entre com a sua conta)` : p.pergunta}
                 aria-label={p.bloqueada ? `${p.nome} (parte restrita, precisa entrar)` : undefined}
                 className={({ isActive }) =>
                   clsx(

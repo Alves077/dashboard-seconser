@@ -1,7 +1,7 @@
 // Página Vereadores: O QUE cada vereador pediu e em que pé está — não "quem é atendido mais rápido".
 // Limites (decisão de 13/10/2026; página pública): sem % no prazo, sem cores de bom/ruim e sem comparação
 // entre vereadores; ordem pelo número de pedidos. O tempo médio até a execução entra SÓ no perfil de cada
-// um, sem comparação (pedido do usuário, 14/10/2026). Prazo é desempenho da SECONSER (equipe, chuva,
+// um, sem comparação (14/10/2026). Prazo é desempenho da SECONSER (equipe, chuva,
 // programa de LED), não de quem pediu — lado a lado por vereador seria lido como favorecimento.
 //
 // Unidade: o PEDIDO (serviço), não a saída. Pedido "no período" = serviço com alguma saída no período

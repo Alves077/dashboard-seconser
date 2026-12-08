@@ -55,7 +55,7 @@ function useOpcoes() {
 /** <select> do sistema (gaveta do celular): sem contagem no texto, zero desabilitado */
 /**
  * O número de cada opção são SAÍDAS no período (o mesmo do contador "650 saídas" à direita), não a fila de hoje:
- * dito no topo da lista (decisão do usuário, 17/10/2026 — "Leste 39" parecia "39 em aberto").
+ * dito no topo da lista (17/10/2026 — "Leste 39" parecia "39 em aberto").
  */
 function useLegendaContagem() {
   const { filtros } = useFiltros()

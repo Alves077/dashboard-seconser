@@ -15,10 +15,7 @@ export function Esqueleto({ className }: { className?: string }) {
 export function EsqueletoPagina() {
   return (
     <div aria-busy="true" className="flex flex-col gap-4">
-      <div className="mb-2">
-        <Esqueleto className="h-7 w-40" />
-        <Esqueleto className="mt-3 h-4 w-2/3" />
-      </div>
+      <Esqueleto className="mb-2 h-7 w-40" />
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {Array.from({ length: 4 }, (_, i) => (
           <Card key={i} className="px-5 py-4">

@@ -8,42 +8,20 @@ import { EstadoVazio } from '@/componentes/estados/Estados'
 import { FotoVereador } from '@/componentes/ui/FotoVereador'
 import { Card, CabecalhoCard } from '@/componentes/ui/Card'
 import type { DadosVereadores, LinhaVereador } from '@/calculos/vereadores'
-import type { Periodo } from '@/filtros/filtros'
-import { fraseQuando } from '@/filtros/frases'
 import { numero, plural } from '@/lib/formato'
 
 const B = ({ children }: { children: ReactNode }) => <strong className="font-medium text-ink">{children}</strong>
 
-function Resumo({ d, periodo }: { d: DadosVereadores; periodo: Periodo }) {
-  const quando = fraseQuando(periodo, d.intervalo, null)
-  if (d.pedidos === 0)
-    return (
-      <p className="text-[15px] leading-relaxed text-ink-2">
-        {quando}, nenhum pedido de vereador com esses filtros.
-        {d.emAberto > 0 && (
-          <>
-            {' '}
-            Na fila de hoje há <B>{plural(d.emAberto, 'pedido', 'pedidos')}</B> de vereador, de antes.
-          </>
-        )}
-      </p>
-    )
+// Só a fila de hoje: os pedidos do período já estão nos cartões logo abaixo
+function Resumo({ d }: { d: DadosVereadores }) {
   return (
     <p className="text-[15px] leading-relaxed text-ink-2">
-      {/* curta (17/10/2026): o período e a fila de hoje separados — "71 em aberto" logo depois de "30 pedidos" parecia
-          71 de 30. Quantos vereadores e a parte do total ficam nos cartões e na lista. */}
-      {quando}, {d.pedidos === 1 ? 'saiu' : 'saíram'} <B>{plural(d.pedidos, 'pedido', 'pedidos')}</B> de vereador para a rua.{' '}
       {d.emAberto === 0 ? (
-        'Nenhum na fila de hoje.'
+        'Nenhum pedido de vereador na fila de hoje.'
       ) : (
         <>
-          Na fila de hoje há <B>{numero(d.emAberto)}</B>
-          {d.indicacoesAbertas > 0 && (
-            <>
-              , {d.emAberto === 1 ? 'e é' : `${numero(d.indicacoesAbertas)} ${d.indicacoesAbertas === 1 ? 'deles é' : 'deles'}`} {d.indicacoesAbertas === 1 ? 'indicação legislativa' : 'indicações legislativas'}
-            </>
-          )}
-          .
+          Na fila de hoje: <B>{plural(d.emAberto, 'pedido', 'pedidos')}</B> de vereador
+          {d.indicacoesAbertas > 0 && <>, {plural(d.indicacoesAbertas, 'indicação legislativa', 'indicações legislativas')}</>}.
         </>
       )}
     </p>
@@ -105,12 +83,12 @@ function Linha({ l, aoAbrir, nota }: { l: LinhaVereador; aoAbrir: () => void; no
   )
 }
 
-export function Lista({ d, periodo, aoAbrir }: { d: DadosVereadores; periodo: Periodo; aoAbrir: (nome: string) => void }) {
+export function Lista({ d, aoAbrir }: { d: DadosVereadores; aoAbrir: (nome: string) => void }) {
   const vazio = d.destaques.length === 0 && d.outros.length === 0 && !d.semNome
   return (
     <>
       <div className="mb-6">
-        <Resumo d={d} periodo={periodo} />
+        <Resumo d={d} />
       </div>
       {vazio ? (
         <Card>
@@ -137,8 +115,7 @@ export function Lista({ d, periodo, aoAbrir }: { d: DadosVereadores; periodo: Pe
               <CabecalhoCard
                 id="titulo-outros"
                 titulo={d.destaques.length > 0 ? 'Demais vereadores' : 'Vereadores'}
-                subtitulo="Pedidos no período e em aberto hoje. Toque para ver os pedidos de cada um."
-              />
+                              />
               <ul className="mt-3 grid grid-cols-1 border-t border-line lg:grid-cols-2">
                 {d.outros.map((l) => (
                   <Linha key={l.nome} l={l} aoAbrir={() => aoAbrir(l.nome)} />
@@ -149,10 +126,6 @@ export function Lista({ d, periodo, aoAbrir }: { d: DadosVereadores; periodo: Pe
               </ul>
             </Card>
           )}
-          <p className="text-xs text-ink-3">
-            Aqui aparece o que cada vereador pediu e em que pé está. Prazo e tempo de atendimento ficam no Prazo e na
-            Evolução: dependem da equipe, não de quem pediu.
-          </p>
         </div>
       )}
     </>

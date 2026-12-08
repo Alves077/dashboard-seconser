@@ -1,4 +1,4 @@
-// Como a busca casa o texto digitado com um registro (endereço, bairro, região). Pedido do usuário, 17/10/2026:
+// Como a busca casa o texto digitado com um registro (endereço, bairro, região). 17/10/2026:
 //   - qualquer trecho, inclusive do meio ou do fim ("peixoto" acha "Av. Ernani do Amaral Peixoto")
 //   - por palavras, em qualquer ordem ("ernani amaral", "peixoto amaral")
 //   - sem diferença de maiúscula e de acento ("SAO GONCALO" = "São Gonçalo")

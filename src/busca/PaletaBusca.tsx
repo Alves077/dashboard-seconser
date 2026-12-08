@@ -1,6 +1,6 @@
 // Busca rápida (atalho "/" ou Ctrl+K). Sem animação de abrir/fechar: é usada o tempo todo.
 // Público: nº do serviço e rua (nome padronizado, sem número). Com acesso: endereço (com número) e local.
-// Sem bairro e região (usuário, 24/10/2026: listavam alguns e não ajudavam — para isso há os filtros). Cada resultado
+// Sem bairro e região (24/10/2026: listavam alguns e não ajudavam — para isso há os filtros). Cada resultado
 // diz a situação do serviço (antes, achar pelo endereço obrigava a abrir um por um para ver se já foi feito) e, ao
 // abrir a ficha, a busca guarda o texto e volta aberta quando a ficha fecha (antes sumia e era preciso digitar de novo).
 // Casa por palavras, em qualquer ordem, sem acento/maiúscula e tolerando erro de digitação (casar.ts).
@@ -108,7 +108,7 @@ export function PaletaBusca() {
     setBuscaAberta(false)
     abrir(chave)
   }
-  // Enter (usuário, 24/10/2026): sem ter escolhido um item com as setas, abre a lista completa na página Serviços (só
+  // Enter (24/10/2026): sem ter escolhido um item com as setas, abre a lista completa na página Serviços (só
   // a equipe tem a página; sem acesso, abre o 1º, como antes); número exato de serviço abre a ficha dele
   const escolheu = useRef(false)
   const temTodos = acesso === true && !!resultado && resultado.servicos.length + resultado.enderecos.length > 0

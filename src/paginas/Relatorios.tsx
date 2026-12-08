@@ -3,7 +3,7 @@
 // o seu seletor de mês), os serviços em aberto, os executados e a lista de campo. Aba e mês ficam na URL
 // (?relatorio=…&mes=…), dá para mandar o link. Valem os filtros de região, bairro, categoria e origem.
 // O link pede login; para quem não tem conta, o PDF de verdade (src/relatorios-pdf, montado aqui no
-// navegador): baixar no computador, compartilhar o arquivo no celular (decisão do usuário, 17/10/2026).
+// navegador): baixar no computador, compartilhar o arquivo no celular (17/10/2026).
 import { Toggle } from '@base-ui/react/toggle'
 import { ToggleGroup } from '@base-ui/react/toggle-group'
 import { ClipboardList, Download, FileText, Link2, ListChecks, ListTodo, Printer, Share2 } from 'lucide-react'
@@ -33,16 +33,16 @@ import { MarcadorChave } from '@/componentes/ui/MarcadorChave'
 type Aba = 'mensal' | 'abertos' | 'executados' | 'campo'
 
 const ABAS: { id: Aba; nome: string; icone: typeof FileText; descricao: string }[] = [
-  { id: 'mensal', nome: 'Mensal', icone: FileText, descricao: 'Para reunião e prestação de contas: o relatório de um mês fechado, de um ano ou o histórico completo. Escolha aqui (o período do filtro não vale nesta aba).' },
-  { id: 'abertos', nome: 'Em aberto', icone: ListTodo, descricao: 'A fila de hoje da cidade, de uma região ou de um bairro (escolha nos filtros). Para ver só os que saíram para a rua numa época, escolha aqui (o período do filtro não vale nesta aba).' },
-  { id: 'executados', nome: 'Executados', icone: ListChecks, descricao: 'Os serviços que voltaram da rua executados numa época, por região e bairro, com os dias da saída à execução. A época se escolhe aqui (o período do filtro não vale nesta aba).' },
-  { id: 'campo', nome: 'Lista de campo', icone: ClipboardList, descricao: 'Para levar à rua: os abertos por região e bairro, juntando os que estão perto um do outro (até 300 m), mais antigos primeiro, com espaço para anotar o retorno. A época da saída se escolhe aqui (o período do filtro não vale nesta aba).' },
+  { id: 'mensal', nome: 'Mensal', icone: FileText, descricao: 'Um mês fechado, um ano ou o histórico completo. O filtro de período não vale nesta aba.' },
+  { id: 'abertos', nome: 'Em aberto', icone: ListTodo, descricao: 'A fila de hoje, da cidade, de uma região ou de um bairro. A época da saída se escolhe aqui; o filtro de período não vale nesta aba.' },
+  { id: 'executados', nome: 'Executados', icone: ListChecks, descricao: 'O que voltou da rua numa época, por região e bairro. A época se escolhe aqui; o filtro de período não vale nesta aba.' },
+  { id: 'campo', nome: 'Lista de campo', icone: ClipboardList, descricao: 'Os abertos por região e bairro, juntando os que estão a até 300 m, mais antigos primeiro. A época se escolhe aqui; o filtro de período não vale nesta aba.' },
 ]
 
-// "Saíram para a rua" das abas Em aberto e Lista de campo (decisão do usuário, 17/10/2026): seletor próprio,
+// "Saíram para a rua" das abas Em aberto e Lista de campo (17/10/2026): seletor próprio,
 // padrão "qualquer data" — o período global (padrão: últimos 30 dias) esconderia os pedidos parados há mais tempo.
 // Na URL: ?saida=hoje | 30d | este-ano | m202609 (mês, chave como em lib/datas) ; sem o parâmetro = qualquer data.
-// "Hoje" (pedido do usuário, 20/10/2026): a lista de campo só com o que saiu para a rua no dia.
+// "Hoje" (20/10/2026): a lista de campo só com o que saiu para a rua no dia.
 const ATALHOS_SAIDA: { id: Atalho | 'hoje'; texto: string }[] = [
   { id: 'hoje', texto: 'Hoje' },
   { id: '7d', texto: 'Nos últimos 7 dias' },
@@ -51,9 +51,9 @@ const ATALHOS_SAIDA: { id: Atalho | 'hoje'; texto: string }[] = [
   { id: 'este-ano', texto: 'Este ano' },
 ]
 
-// Executados (pedido do usuário, 21/10/2026): época pela data de execução, seletor próprio. Padrão: últimos 7 dias —
+// Executados (21/10/2026): época pela data de execução, seletor próprio. Padrão: últimos 7 dias —
 // sem "qualquer data" nem ano (seriam milhares de linhas). No lugar de "Hoje"/"Ontem", o ÚLTIMO DIA COM EXECUÇÃO
-// (usuário, 24/10/2026): as execuções só entram com a carga (feita no trabalho), e "hoje" vivia vazio.
+// (24/10/2026): as execuções só entram com a carga, e "hoje" vivia vazio.
 // Na URL: ?execucao=ultimo | 30d | m202608 ; sem o parâmetro = últimos 7 dias.
 const ATALHOS_EXECUCAO: { id: 'ultimo' | '7d' | '30d'; texto: string }[] = [
   { id: 'ultimo', texto: 'Último dia com execução' },
@@ -67,7 +67,7 @@ const MESES_EXECUCAO = 12
 const quandoDia = (d: Dia, hoje: Dia) => (d === hoje ? 'hoje' : d === hoje - 1 ? 'ontem' : `em ${formatarDiaCurto(d)}`)
 
 /**
- * "Últimos 7/30 dias" terminam no último dia com execução da cidade, não em hoje (usuário, 26/10/2026): a execução só
+ * "Últimos 7/30 dias" terminam no último dia com execução da cidade, não em hoje (26/10/2026): a execução só
  * entra com a baixa do dia seguinte, então hoje fica vazio e a janela que termina hoje perdia o 7º dia (numa segunda,
  * a segunda anterior). Sem execução nenhuma na base, termina em hoje.
  */
@@ -244,12 +244,12 @@ function PaginaRelatorios() {
     [base, filtros, saida],
   )
   // "Hoje" sem nenhuma saída e com a última carga de antes de hoje: a lista vazia não quer dizer que ninguém saiu —
-  // as saídas do dia só entram com a carga diária (feita no trabalho). Com saída de hoje na base, a carga já entrou.
+  // as saídas do dia só entram com a carga diária. Com saída de hoje na base, a carga já entrou.
   const cargaAntiga = useMemo(() => {
     const c = base?.atualizadoEm
     return c ? diaDe(c.getFullYear(), c.getMonth(), c.getDate()) < hoje : false
   }, [base, hoje])
-  // "Hoje": está saindo agora, não faz sentido dizer quantos seguem em aberto (usuário, 20/10/2026)
+  // "Hoje": está saindo agora, não faz sentido dizer quantos seguem em aberto (20/10/2026)
   const rotuloSaida = (emAberto: number, soAtrasados = false) =>
     paramSaida === 'hoje' && saida
       ? saidasDaEpoca === 0 && cargaAntiga && base?.atualizadoEm
@@ -334,7 +334,7 @@ function PaginaRelatorios() {
       : `${aba === 'abertos' ? 'Serviços em aberto' : aba === 'executados' ? `Serviços executados ${execucao.quando}` : 'Lista de campo'} · ${escopo}`
   const compartilhar = async () => {
     try {
-      await navigator.share({ title: tituloCompartilhar, text: `${tituloCompartilhar} — painel da DIP (entrar com a conta)`, url: window.location.href })
+      await navigator.share({ title: tituloCompartilhar, text: `${tituloCompartilhar}, painel da DIP (entrar com a conta)`, url: window.location.href })
     } catch {
       /* a pessoa fechou a janela de compartilhar: nada a fazer */
     }
@@ -400,7 +400,7 @@ function PaginaRelatorios() {
     const arquivo = await gerarArquivo()
     if (arquivo) baixar(arquivo)
   }
-  // Imprimir = o mesmo PDF (usuário, 20/10/2026): antes imprimia a página do site, outro layout — escala para ajustar
+  // Imprimir = o mesmo PDF (20/10/2026): antes imprimia a página do site, outro layout — escala para ajustar
   // à mão e as quebras de página ruins. O PDF vai num quadro escondido e o navegador abre a janela de impressão dele;
   // se o navegador não deixar, abre o PDF numa aba para imprimir dali. (Ctrl+P na página continua imprimindo a tela.)
   const imprimirPdf = async () => {
@@ -514,7 +514,7 @@ function PaginaRelatorios() {
         </ToggleGroup>
         <p className="mt-3 text-[13px] text-ink-2">{atual.descricao}</p>
 
-        {/* ano e mês separados (usuário, 04/11/2026): numa lista só, os meses de anos diferentes se misturavam; e o ano
+        {/* ano e mês separados (04/11/2026): numa lista só, os meses de anos diferentes se misturavam; e o ano
             inteiro virou opção. Ao trocar de ano, vai para o ano inteiro; "Histórico completo" fica no lugar do ano e esconde o mês.
             Largura fixa do sm para cima: antes a 1ª caixa encolhia de 208 para 112 px ao escolher um ano e tudo pulava de lugar */}
         {aba === 'mensal' && meses.length > 0 && (
@@ -557,7 +557,7 @@ function PaginaRelatorios() {
           />
         )}
 
-        {/* resumo (uma página, para o dia a dia) ou com a lista de todos (pode dar dezenas de páginas; usuário, 24/10/2026) */}
+        {/* resumo (uma página, para o dia a dia) ou com a lista de todos (pode dar dezenas de páginas; 24/10/2026) */}
         {aba === 'executados' && (
           <ToggleGroup
             aria-label="O que mostrar"

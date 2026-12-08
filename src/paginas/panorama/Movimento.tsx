@@ -60,11 +60,7 @@ export function Movimento({ m, primeiraSaida, hoje }: { m: Mov; primeiraSaida: D
       <CabecalhoCard
         id="titulo-movimento"
         titulo="Movimento da fila"
-        subtitulo={
-          m.de === null
-            ? `Desde ${desde !== null ? rotuloMes(chaveMes(desde)) : 'o início'}: tudo o que saiu para a rua e o que já voltou.`
-            : 'Quanto entrou e quanto foi executado no período, de qualquer mês de saída.'
-        }
+        subtitulo={m.de === null ? `Desde ${desde !== null ? rotuloMes(chaveMes(desde)) : 'o início'}` : undefined}
       />
 
       {/* celular: extrato */}

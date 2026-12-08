@@ -1,7 +1,7 @@
-// Serviços executados (pedido do usuário, 21/10/2026: "uma forma de ver uma listagem dos serviços fechados"): os que
+// Serviços executados (21/10/2026: "uma forma de ver uma listagem dos serviços fechados"): os que
 // voltaram da rua numa época (seletor da aba, pela data de execução). Mesmo esqueleto do Em aberto — abertura, 4
 // indicadores, distribuição um nível abaixo do filtro, categoria e origem — e, se pedida (`comLista`), a lista por região e bairro, execução
-// mais recente primeiro. Sem a lista é o resumo de uma página (usuário, 24/10/2026: senão, para algo simples, imprimia
+// mais recente primeiro. Sem a lista é o resumo de uma página (24/10/2026: senão, para algo simples, imprimia
 // uma lista gigante).
 // Dias = da saída à execução; em vermelho, passou do prazo de 5 dias.
 import { clsx } from 'clsx'
@@ -153,7 +153,7 @@ export function RelatorioExecutadosFolha({
         </div>
       </SecaoFolha>
 
-      {/* o que a média esconde: quantos em cada faixa de dias (usuário, 24/10/2026) */}
+      {/* o que a média esconde: quantos em cada faixa de dias (24/10/2026) */}
       <SecaoFolha titulo="Tempo até a execução" cartao>
         <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <p className="text-[12.5px] font-medium text-ink">

@@ -5,39 +5,16 @@ import { clsx } from 'clsx'
 import { useMemo } from 'react'
 import { EstadoErro, Esqueleto } from '@/componentes/estados/Estados'
 import { Card } from '@/componentes/ui/Card'
-import { calcularPrazo, type Prazo as Dados } from '@/calculos/prazo'
+import { calcularPrazo } from '@/calculos/prazo'
 import { useBase } from '@/dados/consultas'
-import type { Periodo } from '@/filtros/filtros'
-import { fraseQuando, rotuloComparacao } from '@/filtros/frases'
+import { rotuloComparacao } from '@/filtros/frases'
 import { useFiltros } from '@/filtros/useFiltros'
-import { FrasePrazoRetorno, FrasePrazoSaidas } from './panorama/FrasePrazo'
 import { useEntradaSuave, useHoje } from '@/lib/ganchos'
 import { AtrasoAgora } from './prazo/AtrasoAgora'
 import { Distribuicao } from './prazo/Distribuicao'
 import { Faixas } from './prazo/Faixas'
 import { Indicadores } from './prazo/Indicadores'
 import { Retrabalho } from './prazo/Retrabalho'
-
-
-/** O essencial numa frase, antes dos gráficos */
-// Frase de abertura: a mesma do Panorama (panorama/FrasePrazo.tsx), curta
-function Resumo({ d, periodo }: { d: Dados; periodo: Periodo }) {
-  const { atual, intervalo, primeiraSaida } = d
-  const { filtros } = useFiltros()
-  const porRetorno = filtros.contarPor === 'retorno'
-  const quando = fraseQuando(periodo, intervalo, primeiraSaida)
-  return (
-    <p className="text-[15px] leading-relaxed text-ink-2">
-      {atual.saidas === 0 ? (
-        <>{quando}, {porRetorno ? 'nenhum serviço executado' : 'nenhuma saída para a rua'} com esses filtros.</>
-      ) : porRetorno ? (
-        <FrasePrazoRetorno i={atual} quando={quando} />
-      ) : (
-        <FrasePrazoSaidas i={atual} quando={quando} />
-      )}
-    </p>
-  )
-}
 
 // silhueta de histograma (classes inteiras: o Tailwind só gera o que aparece escrito)
 const ALTURAS_ESQUELETO = ['h-1/4', 'h-2/3', 'h-3/4', 'h-1/2', 'h-1/2', 'h-1/3', 'h-2/5', 'h-1/3', 'h-1/4', 'h-1/5', 'h-1/5', 'h-1/6', 'h-1/6', 'h-1/6', 'h-1/5', 'h-1/6', 'h-2/5', 'h-1/3', 'h-1/5']
@@ -91,12 +68,9 @@ export function Prazo() {
 
   return (
     <>
-      <header className="mb-6">
-        <div className="flex flex-wrap items-baseline gap-x-3">
-          <h1 className="text-2xl font-normal tracking-[-0.4px] text-ink">Prazo</h1>
-          {escopo && <span className="text-sm text-ink-2">{escopo}</span>}
-        </div>
-        <div className="mt-2">{d ? <Resumo d={d} periodo={filtros.periodo} /> : !error && <Esqueleto className="h-5 w-2/3" />}</div>
+      <header className="mb-6 flex flex-wrap items-baseline gap-x-3">
+        <h1 className="text-2xl font-normal tracking-[-0.4px] text-ink">Prazo</h1>
+        {escopo && <span className="text-sm text-ink-2">{escopo}</span>}
       </header>
 
       {error ? (
@@ -113,7 +87,7 @@ export function Prazo() {
                 No período · {d.intervalo.rotulo}
               </h2>
               <span className="text-xs text-ink-3">
-                {porRetorno ? 'executados no período' : 'entre os que saíram no período; os que ainda estão dentro dos 5 dias não entram na conta'}
+                {porRetorno ? 'executados no período' : 'saídas do período, sem os que ainda estão no prazo'}
                 {d.intervalo.parcial && d.intervalo.de !== null && ' · em curso, números ainda mudam'}
               </span>
             </div>

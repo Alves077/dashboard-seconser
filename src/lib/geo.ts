@@ -1,5 +1,5 @@
 // Distância entre pinos. A rua sozinha engana: avenida e estrada longas têm o "mesmo nome" a quilômetros de
-// distância (decisão do usuário, 17/10/2026) — para "o que dá para fazer na mesma ida", vale a distância.
+// distância (17/10/2026) — para "o que dá para fazer na mesma ida", vale a distância.
 
 /** Raio de "perto daqui": ~3 quarteirões, uma caminhada curta com a escada no carro */
 export const RAIO_PERTO_M = 300

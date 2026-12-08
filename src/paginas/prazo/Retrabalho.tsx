@@ -172,7 +172,7 @@ export function Retrabalho({ r }: { r: Prazo['retrabalho'] }) {
       <CabecalhoCard
         id="titulo-retrabalho"
         titulo="Precisou voltar à rua"
-        subtitulo="Serviço já executado que teve nova saída no período (reabertura): a primeira ida não resolveu."
+        subtitulo="Executados que tiveram nova saída no período."
       />
       {r.servicos === 0 ? (
         <EstadoVazio titulo="Nada no período" texto="Nenhuma saída com esses filtros neste período." altura="min-h-40" />

@@ -78,7 +78,7 @@ export interface MesHistorico {
 
 /**
  * `mes` = um mês; sem mês, o histórico completo ou, com `ano`, o histórico só dos serviços registrados naquele ano
- * (usuário, 04/11/2026). No ano, retornos e fila no fim do mês seguem contando todos os pendentes, de qualquer ano.
+ * (04/11/2026). No ano, retornos e fila no fim do mês seguem contando todos os pendentes, de qualquer ano.
  */
 export function relatorioMensal(base: Base, f: Filtros, mes: ChaveMes | null, hoje: Dia, ano: number | null = null) {
   const lugar = filtrarLugar(base.saidas, f)
@@ -252,7 +252,7 @@ type Trecho = { t: string; forte?: boolean }
  * Mensal (histórico ou um ano): os abertos de hoje por ano e mês de saída, em pedaços para a tela e o PDF. No relatório de
  * um ano, só os meses: "Em aberto hoje: 255 (jan 16, fev 8, …)." No histórico o ano sempre aparece — com os abertos todos
  * num ano só, "abr 1, mai 4" ficava sem ano num relatório de 17 meses (04/11/2026): "Em aberto hoje: 905, todos de 2026
- * (abr 1, …)."; com mais anos, "Em aberto hoje: 323 — 255 de 2026 (…); 52 de 2025 (…) e 1 de 2016 (out 1)."
+ * (abr 1, …)."; com mais anos, "Em aberto hoje: 323, sendo 255 de 2026 (…); 52 de 2025 (…) e 1 de 2016 (out 1)."
  */
 export function fraseAbertosHoje(total: number, anos: { ano: number; meses: (number | null)[]; total: number }[], doAno: boolean): Trecho[] {
   const lista = abertosPorAnoTexto(anos)
@@ -262,7 +262,7 @@ export function fraseAbertosHoje(total: number, anos: { ano: number; meses: (num
   } else if (lista.length === 1) p.push({ t: `, ${total === 1 ? '' : 'todos '}de ${lista[0].ano} (${lista[0].meses})` })
   else
     lista.forEach((a, i) =>
-      p.push({ t: i === 0 ? ' — ' : i === lista.length - 1 ? ' e ' : '; ' }, { t: numero(a.total), forte: true }, { t: ` de ${a.ano} (${a.meses})` }),
+      p.push({ t: i === 0 ? ', sendo ' : i === lista.length - 1 ? ' e ' : '; ' }, { t: numero(a.total), forte: true }, { t: ` de ${a.ano} (${a.meses})` }),
     )
   p.push({ t: '.' })
   return p
@@ -330,7 +330,7 @@ export const LONGO = 24
 export const alertaDias = (v: number): 'atraso' | 'andamento' | null => (v > 30 ? 'atraso' : v > 15 ? 'andamento' : null)
 
 /**
- * Executados: de quando eram os executados, dito com a própria época (usuário, 04/11/2026; antes era "nesse mesmo
+ * Executados: de quando eram os executados, dito com a própria época (04/11/2026; antes era "nesse mesmo
  * período") — "Dos 110 executados, 12 saíram ontem e 98 já estavam na rua antes." `quando` é o da frase de abertura
  * ("ontem", "nos últimos 7 dias (28/10 até 03/11)", "em outubro de 2026"); as datas entre parênteses ficam só lá.
  * Com a concordância no singular ("1 saiu", "1 já estava") e "Todos os …" quando uma das partes é zero.
@@ -380,7 +380,7 @@ export function relatorioAbertos(base: Base, f: Filtros, hoje: Dia, saida: Inter
   const n = itens.length
   const filtrado = !!(f.regiao || f.bairro || f.categoria || f.origem || f.quem || saida)
   // a tabela de distribuição desce um nível em relação ao filtro: cidade → regiões, região → bairros, bairro → ruas
-  // (com um bairro só, "por bairro" virava uma linha igual ao total — usuário, 21/10/2026)
+  // (com um bairro só, "por bairro" virava uma linha igual ao total — 21/10/2026)
   const nivel: 'regiao' | 'bairro' | 'rua' = f.bairro ? 'rua' : f.regiao ? 'bairro' : 'regiao'
 
   const atraso = itens.filter((it) => situacao(it.saida, hoje) === 'atraso').length
@@ -424,7 +424,7 @@ export function relatorioAbertos(base: Base, f: Filtros, hoje: Dia, saida: Inter
   const vereadores = new Map<string, number>()
   for (const it of institucionais) if (it.servico.vereador) vereadores.set(it.servico.vereador, (vereadores.get(it.servico.vereador) ?? 0) + 1)
 
-  // época escolhida (7/30/90 dias, este ano, um mês; usuário, 21/10/2026): o relatório conta os que saíram nela e quantos
+  // época escolhida (7/30/90 dias, este ano, um mês; 21/10/2026): o relatório conta os que saíram nela e quantos
   // seguem em aberto — "concentra N dos M em aberto na cidade" comparava a época com a fila inteira — e esconde o que a
   // época não deixa acontecer (nos últimos 7 dias ninguém espera mais de 6: "16 a 30", "> 30 dias" dariam zero; em
   // setembro, visto em 21/10, ninguém espera menos de 21: "Até 5 dias" daria zero e "em atraso" sempre 100%)
@@ -459,7 +459,7 @@ export function relatorioAbertos(base: Base, f: Filtros, hoje: Dia, saida: Inter
     origens: tabelaSimples(itens, (s) => s.origem),
     vereadores: [...vereadores].sort((a, b) => b[1] - a[1] || compararTexto(a[0], b[0])),
     antigos: [...itens].sort((a, b) => b.dias - a.dias || a.servico.idColab - b.servico.idColab).slice(0, filtrado ? 10 : 8),
-    // modo "Hoje" (o que saiu para a rua no dia; usuário, 21/10/2026): espera e atraso dão zero, então o relatório mostra
+    // modo "Hoje" (o que saiu para a rua no dia; 21/10/2026): espera e atraso dão zero, então o relatório mostra
     // o dia — quem está voltando à rua e quantos lugares foram atendidos. Sem "risco elétrico" (a categoria é mais o que
     // poderia ser do que o que é — a chefia estranharia) e sem a lista do que saiu (é a Lista de campo; estoura em mutirão)
     /** saídas de 2ª ida ou mais: serviço que voltou à rua */
@@ -477,7 +477,7 @@ export const DESTAQUE_MIN = 5
 
 /**
  * Modo "Hoje": os lugares que concentraram as saídas do dia, um nível ABAIXO da tabela de distribuição — cidade → bairros,
- * região → ruas — porque a abertura repetia as três primeiras linhas da tabela logo embaixo (usuário, 08/12/2026). Entra
+ * região → ruas — porque a abertura repetia as três primeiras linhas da tabela logo embaixo (08/12/2026). Entra
  * quem tem pelo menos 15% das saídas e pelo menos 5, até 3, do maior para o menor. Com um bairro escolhido a tabela já é
  * de ruas: não há nível abaixo, sem destaques.
  */
@@ -540,7 +540,7 @@ export function variaNaEpoca(ep: { esperaMin: number; esperaMax: number } | null
 }
 
 // ── Serviços executados ─────────────────────────────────────────────────────
-// Pedido do usuário (21/10/2026): uma lista dos fechados. Unidade: saídas com retorno numa época (seletor da própria
+// 21/10/2026: uma lista dos fechados. Unidade: saídas com retorno numa época (seletor da própria
 // aba, pela data de execução); dias = da saída à execução (prazo de 5 dias, como no Prazo). Serviço reaberto que voltou
 // de novo conta de novo (cada ida é uma execução), marcado "(2ª ida)".
 
@@ -631,7 +631,7 @@ export function relatorioExecutados(base: Base, f: Filtros, periodo: Intervalo) 
     }))
     .sort((a, b) => b.total - a.total || compararTexto(a.nome, b.nome))
 
-  // categoria e origem (usuário, 24/10/2026: o resumo tinha meia página vazia): as 6 maiores e o resto em "Demais (n)",
+  // categoria e origem (24/10/2026: o resumo tinha meia página vazia): as 6 maiores e o resto em "Demais (n)",
   // como no Em aberto; origem pelo tipo (Cidadão, Regional, Vereador…), com os vereadores numa nota
   const porChave = (chave: (s: Servico) => string, limite = 6): LinhaLugarExecutado[] => {
     const g = new Map<string, ItemExecutado[]>()
@@ -648,7 +648,7 @@ export function relatorioExecutados(base: Base, f: Filtros, periodo: Intervalo) 
   for (const it of itens) if (it.servico.origem === 'Vereador' && it.servico.vereador) vereadores.set(it.servico.vereador, (vereadores.get(it.servico.vereador) ?? 0) + 1)
 
   const noPrazo = itens.filter(dentro).length
-  // o que saiu para a rua na mesma época, com os mesmos filtros (usuário, 26/10/2026): referência para os executados, que
+  // o que saiu para a rua na mesma época, com os mesmos filtros (26/10/2026): referência para os executados, que
   // NÃO são uma parte disso — boa parte tinha saído antes (`saiuAntes`); por isso os dois números não viram porcentagem
   const sairam = filtrarLugar(base.saidas, f).filter((s) => noIntervalo(s, periodo, 'saida')).length
   const saiuAntes = periodo.de === null ? 0 : itens.filter((it) => it.saida.dataSaida < periodo.de!).length
@@ -676,13 +676,13 @@ export type RelatorioExecutados = ReturnType<typeof relatorioExecutados>
 
 // ── Lista de campo ─────────────────────────────────────────────────────────
 // Região (mais serviços primeiro) → bairro (ordem alfabética, para achar rápido) → grupos de pedidos PRÓXIMOS →
-// mais antigos primeiro. Grupo (decisão do usuário, 17/10/2026): a equipe resolve o que está perto de uma vez. Pela
+// mais antigos primeiro. Grupo (17/10/2026): a equipe resolve o que está perto de uma vez. Pela
 // distância e não pelo nome da rua — avenida/estrada longa tem o mesmo nome a quilômetros. O pedido mais antigo
 // ainda sem grupo puxa todos a até 300 m dele (grupo de no máximo ~600 m de ponta a ponta, sem "corrente" que
 // atravessa o bairro); sem pino, junta pela rua. Nome do grupo: a rua mais comum nele ("… e arredores" se houver outras).
 // Ajustes de 20/10/2026 (mutirão de 75 saídas em Camboinhas): empate na espera começa pelo ponto mais denso, nome
-// sem repetir no bairro, pedido sozinho vai para o grupo da mesma rua se estiver perto. Próximo passo: áreas com
-// nome que a equipe usa (rascunho em saidas/relatorios/areas_bairros.xlsx, no projeto de dados).
+// sem repetir no bairro, pedido sozinho vai para o grupo da mesma rua se estiver perto. Áreas com o nome
+// que a equipe usa ficaram num rascunho (saidas/relatorios/areas_bairros.xlsx, no projeto de dados).
 
 export interface GrupoCampo {
   nome: string

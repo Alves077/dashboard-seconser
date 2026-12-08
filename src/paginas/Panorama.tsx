@@ -1,49 +1,23 @@
 // Panorama — "Como estamos agora?". Dois blocos com nome: AGORA (fila de hoje, não depende do
 // período) e NO PERÍODO (o que saiu/voltou no período escolhido). Toda quebra é clicável e vira filtro.
 import { clsx } from 'clsx'
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { EstadoErro, Esqueleto } from '@/componentes/estados/Estados'
 import { Card } from '@/componentes/ui/Card'
-import { calcularPanorama, type Panorama as Dados } from '@/calculos/panorama'
+import { calcularPanorama } from '@/calculos/panorama'
 import { useBase } from '@/dados/consultas'
-import type { Periodo } from '@/filtros/filtros'
-import { fraseQuando, rotuloComparacao } from '@/filtros/frases'
+import { rotuloComparacao } from '@/filtros/frases'
 import { useFiltros } from '@/filtros/useFiltros'
-import { numero, plural } from '@/lib/formato'
 import { trocarComEsmaecer } from '@/lib/gaveta'
-import { FrasePrazoRetorno, FrasePrazoSaidas } from './panorama/FrasePrazo'
 import { useEntradaSuave, useHoje } from '@/lib/ganchos'
 import { Agora } from './panorama/Agora'
 import { Indicadores } from './panorama/Indicadores'
 import { Movimento } from './panorama/Movimento'
 import { Bairros, Categorias, Origens, Regioes, SeletorMedida, type Medida } from './panorama/Quebras'
 
-const B = ({ children }: { children: ReactNode }) => <strong className="font-medium text-ink">{children}</strong>
-
-/** Uma frase que diz o essencial antes dos números (para quem só vai ler o topo) */
-// Frase de abertura: a fila de hoje, depois o período com as partes que somam o total (panorama/FrasePrazo.tsx)
-function Resumo({ d, porRetorno, periodo }: { d: Dados; porRetorno: boolean; periodo: Periodo }) {
-  const { agora, atual, intervalo, primeiraSaida } = d
-  const quando = fraseQuando(periodo, intervalo, primeiraSaida)
-  return (
-    <p className="text-[15px] leading-relaxed text-ink-2">
-      Hoje há <B>{plural(agora.total, 'serviço', 'serviços')} na fila</B>
-      {agora.atraso > 0 && <>, {numero(agora.atraso)} em atraso</>}.{' '}
-      {atual.saidas === 0 ? (
-        <>{quando}, nada com esses filtros.</>
-      ) : porRetorno ? (
-        <FrasePrazoRetorno i={atual} quando={quando} />
-      ) : (
-        <FrasePrazoSaidas i={atual} quando={quando} />
-      )}
-    </p>
-  )
-}
-
 function Carregando() {
   return (
     <div aria-busy="true" className="flex flex-col gap-6">
-      <Esqueleto className="h-5 w-2/3" />
       <Card className="p-5">
         <div className="grid gap-8 md:grid-cols-[240px_1fr]">
           <div>
@@ -139,12 +113,9 @@ export function Panorama() {
 
   return (
     <>
-      <header className="mb-6">
-        <div className="flex flex-wrap items-baseline gap-x-3">
-          <h1 className="text-2xl font-normal tracking-[-0.4px] text-ink">Panorama</h1>
-          {escopo && <span className="text-sm text-ink-2">{escopo}</span>}
-        </div>
-        <div className="mt-2">{d ? <Resumo d={d} porRetorno={porRetorno} periodo={filtros.periodo} /> : !error && <Esqueleto className="h-5 w-2/3" />}</div>
+      <header className="mb-6 flex flex-wrap items-baseline gap-x-3">
+        <h1 className="text-2xl font-normal tracking-[-0.4px] text-ink">Panorama</h1>
+        {escopo && <span className="text-sm text-ink-2">{escopo}</span>}
       </header>
 
       {error ? (

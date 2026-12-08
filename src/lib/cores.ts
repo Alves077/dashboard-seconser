@@ -11,11 +11,11 @@ export function corRegiao(nome: string): string {
 }
 
 // "16 a 30 dias" (espera e execução): o laranja de antes (#e77c28, a mistura de âmbar e vermelho) ficava a ΔE 4 do laranja
-// do risco elétrico (#ec835a), e os dois aparecem no mesmo cartão do Panorama (usuário, 01/11/2026)
+// do risco elétrico (#ec835a), e os dois aparecem no mesmo cartão do Panorama (01/11/2026)
 const FAIXA_16A30 = '#dc6a17'
 
 // Faixas de espera (FAIXAS_ESPERA: até 5 · 6–15 · 16–30 · 31–90 · > 90 dias) — a MESMA paleta no Panorama, no Mensal e no
-// Em aberto, na tela e no PDF (usuário, 24/10/2026: eram três). A 1ª faixa é o prazo: verde; depois âmbar → vermelho
+// Em aberto, na tela e no PDF (24/10/2026: eram três). A 1ª faixa é o prazo: verde; depois âmbar → vermelho
 // escuro, cada vez mais grave. Sem o laranja do risco elétrico (cor reservada). Vizinhas com luminância diferente (P&B).
 /** na tela (variáveis CSS: valem no tema claro e no escuro) */
 export const COR_ESPERA = [

@@ -35,7 +35,6 @@ export function Fluxo({ e }: { e: Evolucao }) {
       <CabecalhoCard
         id="titulo-fluxo"
         titulo="Entraram, foram executados e ficaram na fila"
-        subtitulo={`${POR[passo]}. Laranja acima do azul: a fila diminui.`}
       />
       <div className="px-5 pt-3 pb-4">
         <LegendaTempo
@@ -78,7 +77,7 @@ function useCoorte(e: Evolucao) {
     porSaida && e.pontos[i].abertos > 0 ? (
       <p className="numeros text-ink-3">
         {numero(e.pontos[i].abertos)} dos que saíram ainda em aberto
-        {e.pontos[i].provisorio && ' — vai mudar'}
+        {e.pontos[i].provisorio && ', vai mudar'}
       </p>
     ) : null
   return { porSaida, provisorioDesde, abertos }
@@ -94,8 +93,8 @@ export function Tempo({ e }: { e: Evolucao }) {
         titulo="Tempo médio até a execução"
         subtitulo={
           porSaida
-            ? `${POR[passo]} em que saíram para a rua, em dias. Tracejado: muitos ainda em aberto — a média vai subir.`
-            : `${POR[passo]}, em dias, pela data de execução.`
+            ? 'Pela data de saída, em dias. Tracejado: provisório, muitos ainda em aberto.'
+            : 'Pela data de execução, em dias.'
         }
       />
       <div className="px-5 pt-3 pb-4">
@@ -113,7 +112,7 @@ export function Tempo({ e }: { e: Evolucao }) {
           )}
           descricao={`Tempo médio até a execução, ${POR[passo].toLowerCase()}`}
         />
-        <p className="mt-2 text-[11px] text-ink-3">Bloco com menos de {MINIMO_BLOCO} executados fica sem ponto.</p>
+        <p className="mt-2 text-[11px] text-ink-3">Nos dois gráficos, bloco com menos de {MINIMO_BLOCO} executados fica sem ponto.</p>
       </div>
     </Card>
   )
@@ -129,8 +128,8 @@ export function NoPrazo({ e }: { e: Evolucao }) {
         titulo="Executados no prazo"
         subtitulo={
           porSaida
-            ? `${POR[passo]} em que saíram: executados em até ${PRAZO_DIAS} dias, contando como fora os em aberto que já passaram do prazo.`
-            : `${POR[passo]}: parte dos executados em até ${PRAZO_DIAS} dias.`
+            ? `Pela data de saída. Os em aberto há mais de ${PRAZO_DIAS} dias contam como fora.`
+            : `Pela data de execução: executados em até ${PRAZO_DIAS} dias.`
         }
       />
       <div className="px-5 pt-3 pb-4">
@@ -147,7 +146,6 @@ export function NoPrazo({ e }: { e: Evolucao }) {
           )}
           descricao={`Parte dos executados no prazo, ${POR[passo].toLowerCase()}`}
         />
-        <p className="mt-2 text-[11px] text-ink-3">Bloco com menos de {MINIMO_BLOCO} executados fica sem ponto.</p>
       </div>
     </Card>
   )

@@ -126,7 +126,6 @@ export function Faixas({ linhas, nivelBairro }: { linhas: LinhaFaixas[]; nivelBa
       <CabecalhoCard
         id="titulo-faixas"
         titulo={nivelBairro ? `Quanto tempo levou · ${filtros.regiao}` : 'Quanto tempo levou, por região'}
-        subtitulo="Parte dos executados no período em cada faixa de dias. Piores primeiro."
         acao={
           nivelBairro && (
             <button

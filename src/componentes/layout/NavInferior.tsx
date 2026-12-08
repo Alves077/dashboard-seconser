@@ -16,7 +16,7 @@ const classeItem = (ativo: boolean) =>
     ativo ? 'text-acao' : 'text-ink-3',
   )
 
-// Celular/tablet: navegação embaixo, ao alcance do polegar (uso na rua, com uma mão). Até 5 destinos (usuário, 24/10/2026:
+// Celular/tablet: navegação embaixo, ao alcance do polegar (uso na rua, com uma mão). Até 5 destinos (24/10/2026:
 // com 7 ícones de ~51 px e nome em 10 px ficava apertado): sem login são 4 (Panorama, Prazo, Evolução, Vereadores — o
 // Mapa é da equipe desde 11/11/2026); a equipe tem Panorama, Mapa, Serviços, Relatórios e "Mais" (Prazo, Evolução, Vereadores). Numa página do
 // "Mais", ele fica marcado e mostra o nome dela — para saber onde se está.
@@ -48,7 +48,7 @@ export function NavInferior() {
         {comMais && (
           <li>
             <Menu.Root>
-              <Menu.Trigger className={classeItem(!!atualNoMais)} aria-label={atualNoMais ? `${atualNoMais.nome} — mais páginas` : 'Mais páginas'}>
+              <Menu.Trigger className={classeItem(!!atualNoMais)} aria-label={atualNoMais ? `${atualNoMais.nome}, mais páginas` : 'Mais páginas'}>
                 <IconeMais aria-hidden className="size-5" />
                 {atualNoMais?.nome ?? 'Mais'}
               </Menu.Trigger>

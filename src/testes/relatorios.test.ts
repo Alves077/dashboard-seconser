@@ -65,7 +65,7 @@ describe('Em aberto', () => {
     expect(r.totalCidade).toBe(3)
   })
 
-  // abertura do "Hoje": lugares um nível abaixo da tabela, com ≥ 15% e ≥ 5 saídas (usuário, 08/12/2026)
+  // abertura do "Hoje": lugares um nível abaixo da tabela, com ≥ 15% e ≥ 5 saídas (08/12/2026)
   const doDia = (por: [string, string, number][]) => {
     let id = 100
     const b = montarBase(por.flatMap(([bairro, regiao, q]) => Array.from({ length: q }, () => ({ id: id++, idas: [['2026-10-31', null]] as [string, null][], bairro, regiao }))))

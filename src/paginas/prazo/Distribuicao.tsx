@@ -193,7 +193,7 @@ export function Distribuicao({ p }: { p: Prazo }) {
 
   return (
     <Card aria-labelledby="titulo-distribuicao">
-      <CabecalhoCard id="titulo-distribuicao" titulo="Quantos dias levou" subtitulo="Da saída para a rua até a execução, serviço a serviço." />
+      <CabecalhoCard id="titulo-distribuicao" titulo="Quantos dias levou" />
       <div className="px-5 pt-3 pb-4">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
           <ToggleGroup
@@ -221,14 +221,13 @@ export function Distribuicao({ p }: { p: Prazo }) {
                 Só os que <strong className="font-medium text-ink">saíram no período e já voltaram</strong>.{' '}
                 {semRetorno > 0 && (
                   <>
-                    <span className="numeros">{numero(semRetorno)}</span> ainda estão na rua e não entram — por isso os rápidos pesam mais.
+                    <span className="numeros">{numero(semRetorno)}</span> ainda na rua não entram.
                   </>
                 )}
               </>
             ) : (
               <>
-                Tudo o que <strong className="font-medium text-ink">voltou da rua no período</strong>, mesmo o que tinha saído antes. Abertos
-                não entram: sem retorno, não há prazo para medir.
+                Tudo o que <strong className="font-medium text-ink">voltou da rua no período</strong>, mesmo o que tinha saído antes.
               </>
             )}
           </p>

@@ -4,7 +4,7 @@
 // "Detalhado" = o OSM com as cores originais. No tema escuro os dois são invertidos.
 // (O CARTO Positron/Dark Matter foi testado e descartado: hoje devolve "API KEY REQUIRED" em todo tile.)
 // Crédito obrigatório: © OpenStreetMap (licença dos dados); o prefixo "Leaflet" fica
-// (decisão do usuário: mostra a biblioteca usada).
+// (de propósito: mostra a biblioteca usada).
 import { TileLayer } from 'react-leaflet'
 
 const CREDITO_OSM = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'

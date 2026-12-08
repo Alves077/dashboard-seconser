@@ -77,7 +77,7 @@ function movimento(f: Folha, x: number, w: number, termos: { rotulo: string; not
 
 /**
  * Altura do gráfico de uma seção: a cheia, ou menos (até 110) quando a seção quase cabe no resto da página — senão
- * ela vai inteira para a seguinte e deixa um buraco grande na primeira (usuário, 04/11/2026, depois que o texto dos
+ * ela vai inteira para a seguinte e deixa um buraco grande na primeira (04/11/2026, depois que o texto dos
  * abertos por mês deixou o topo mais alto).
  */
 function alturaQueCabe(f: Folha, cheia: number, desenhar: (altura: number) => void) {

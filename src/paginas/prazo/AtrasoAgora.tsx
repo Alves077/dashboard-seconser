@@ -35,7 +35,7 @@ export function AtrasoAgora({ linhas, nivelBairro }: { linhas: LinhaAtraso[]; ni
       <CabecalhoCard
         id="titulo-atraso"
         titulo={nivelBairro ? `Em atraso agora · ${filtros.regiao}` : 'Em atraso agora, por região'}
-        subtitulo={`Fila de hoje que já passou dos 5 dias (${numero(total)}). Não depende do período.`}
+        subtitulo={`Fila de hoje (${numero(total)}). Não segue o período.`}
         acao={
           nivelBairro && (
             <button

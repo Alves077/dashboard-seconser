@@ -47,7 +47,7 @@ export function Folha({ children }: { children: ReactNode }) {
 export function CabecalhoFolha({ titulo, subtitulo, meta }: { titulo: string; subtitulo?: ReactNode; meta: ReactNode[] }) {
   return (
     // o título na largura toda: dividindo a linha com as datas, "Serviços Executados · Bairro Camboinhas" quebrava em
-    // duas (usuário, 24/10/2026); departamento e subtítulo embaixo, com as datas à direita
+    // duas (24/10/2026); departamento e subtítulo embaixo, com as datas à direita
     <header className="mb-5 border-b-2 border-ink pb-3">
       <h2 className="text-[19px] leading-tight font-semibold tracking-[-0.3px] text-ink">{titulo}</h2>
       <div className="mt-0.5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -96,7 +96,7 @@ export function SecaoFolha({
 export function IdServico({ servico, ordem }: { servico: Servico; ordem?: number }) {
   const { abrir } = useFicha()
   return (
-    // número e "2ª ida" empilhados e centrados um no outro (usuário, 24/10/2026)
+    // número e "2ª ida" empilhados e centrados um no outro (24/10/2026)
     <span className="inline-flex flex-col items-center gap-0.5 align-middle">
       <button
         type="button"

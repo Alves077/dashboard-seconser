@@ -89,7 +89,7 @@ export function Vereadores() {
         </div>
       ) : lista ? (
         <div className={entrada}>
-          <Lista d={lista} periodo={filtros.periodo} aoAbrir={abrir} />
+          <Lista d={lista} aoAbrir={abrir} />
         </div>
       ) : null}
     </>

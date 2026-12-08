@@ -1,5 +1,5 @@
 // Página Serviços — "Onde está tal serviço?": todos os serviços, em aberto e executados, de qualquer data (o período do
-// filtro não vale; região, bairro, categoria e origem valem). Pedido do usuário, 24/10/2026. Cada serviço aparece uma
+// filtro não vale; região, bairro, categoria e origem valem). Desde 24/10/2026. Cada serviço aparece uma
 // vez, pela saída mais recente (a que manda na situação dele, como no mapa e na ficha).
 import { quemDe, situacao, ultimaSaida } from '@/dados/regras'
 import type { Base, Saida, Servico, Situacao } from '@/dados/tipos'

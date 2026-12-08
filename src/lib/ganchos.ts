@@ -97,7 +97,7 @@ export function useFicha() {
  * campo e trocar de página levava "?relatorio=campo&saida=30d" para o Panorama). Relatórios: aba, só em atraso,
  * época da saída e mês de referência; Mapa: o que mostrar.
  */
-// "execucao" e "lista" (Executados): sem eles aqui, o ?lista=1 seguia para o Panorama (usuário, 24/10/2026);
+// "execucao" e "lista" (Executados): sem eles aqui, o ?lista=1 seguia para o Panorama (24/10/2026);
 // "q" e "estado": a busca e a situação da página Serviços
 const SO_DA_PAGINA = ['relatorio', 'campo', 'saida', 'referencia', 'mostrar', 'execucao', 'lista', 'q', 'estado']
 

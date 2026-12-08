@@ -97,7 +97,7 @@ export function rotuloLugar(s: Servico): string | null {
 
 /**
  * Endereço para as listas dos relatórios: rua e número, sem o fim que alguns trazem do Colab (" - Bairro, Niterói - RJ,
- * 24360-000, Brasil", ", Niterói - RJ", CEP solto) — o bairro já está no grupo da lista (usuário, 24/10/2026). Só o FIM:
+ * 24360-000, Brasil", ", Niterói - RJ", CEP solto) — o bairro já está no grupo da lista (24/10/2026). Só o FIM:
  * "Brasil" e "Niterói" no começo são nome de rua (Rua Pau Brasil). A ficha continua com o endereço inteiro.
  */
 export function enderecoCurto(e: string): string {

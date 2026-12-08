@@ -83,7 +83,7 @@ describe('frase do Mensal: em aberto hoje por ano e mês', () => {
     expect(texto(905, [ano(2025, { 6: 0 }), ano(2026, { 3: 1, 10: 904 })], false)).toBe('Em aberto hoje: 905, todos de 2026 (abr 1, nov 904).')
     expect(texto(1, [ano(2026, { 9: 1 })], false)).toBe('Em aberto hoje: 1, de 2026 (out 1).')
     expect(texto(10, [ano(2016, { 9: 1 }), ano(2025, { 1: 2 }), ano(2026, { 0: 7 })], false)).toBe(
-      'Em aberto hoje: 10 — 7 de 2026 (jan 7); 2 de 2025 (fev 2) e 1 de 2016 (out 1).',
+      'Em aberto hoje: 10, sendo 7 de 2026 (jan 7); 2 de 2025 (fev 2) e 1 de 2016 (out 1).',
     )
   })
 })

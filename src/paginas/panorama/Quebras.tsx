@@ -129,7 +129,7 @@ export function Regioes({ linhas }: { linhas: LinhaQuebra[] }) {
   const alternar = (nome: string) => mudar({ regiao: filtros.regiao === nome ? null : nome })
   return (
     <Card aria-labelledby="titulo-regioes" className="overflow-hidden">
-      <CabecalhoCard id="titulo-regioes" titulo="Regiões" subtitulo="Fila de agora e desempenho no período. Toque numa região para filtrar." />
+      <CabecalhoCard id="titulo-regioes" titulo="Regiões" />
       {ordem.length === 0 ? (
         <div className="px-3 pb-3">
           <EstadoVazio titulo="Nada para mostrar" texto="Nenhum serviço em aberto nem saída no período com esses filtros." altura="min-h-40" />
@@ -193,9 +193,9 @@ export function Regioes({ linhas }: { linhas: LinhaQuebra[] }) {
   )
 }
 
-// ── Medida das listas (decisão do usuário, 17/10/2026) ──────────────────────
+// ── Medida das listas (17/10/2026) ──────────────────────
 // Bairros, O que mais se pede e Quem pede mostram a MESMA coisa, escolhida numa chave só (SeletorMedida, na
-// página). Antes cada bloco mostrava uma coisa. Três medidas (decisão do usuário, 17/10/2026):
+// página). Antes cada bloco mostrava uma coisa. Três medidas (17/10/2026):
 //   periodo        → saídas no período (executados, contando pelo retorno); a barra separa em âmbar a parte que
 //                    ainda está em aberto, e esse número vem em destaque ao lado
 //   abertosPeriodo → só as saídas do período que seguem em aberto (some contando pelo retorno: lá tudo voltou)
@@ -213,7 +213,7 @@ function complementoDe(l: LinhaQuebra, m: Medida): ReactNode {
 }
 
 /** contexto na linha pequena embaixo do nome (curta: no bairro ela divide a linha com a região) */
-// Regra (usuário, 17/10/2026): o número pequeno embaixo do nome tem que ser PARTE do número grande, ou dizer com
+// Regra (17/10/2026): o número pequeno embaixo do nome tem que ser PARTE do número grande, ou dizer com
 // todas as letras que é o total de onde ele saiu. "445 no período" embaixo de "513 na fila" parecia 445 dos 513 —
 // e eram as saídas do período, outro universo. O mesmo com "17 na fila agora" embaixo de "59 saídas".
 function apoioDe(l: LinhaQuebra, m: Medida): string | undefined {
@@ -262,7 +262,7 @@ export function SeletorMedida({ medida, aoMudar, porRetorno }: { medida: Medida;
           </Toggle>
         ))}
       </ToggleGroup>
-      {/* celular: a chave ocupa a largura toda e o texto desce — centrado embaixo dela (usuário, 24/10/2026) */}
+      {/* celular: a chave ocupa a largura toda e o texto desce — centrado embaixo dela (24/10/2026) */}
       {medida === 'fila' && <span className="text-xs text-ink-3 max-sm:w-full max-sm:text-center">Em aberto hoje, de qualquer mês: o período não muda estas listas.</span>}
       {medida === 'abertosPeriodo' && <span className="text-xs text-ink-3 max-sm:w-full max-sm:text-center">Saíram para a rua no período e ainda não voltaram.</span>}
       {medida === 'periodo' && !porRetorno && (
@@ -316,13 +316,6 @@ export function Categorias({ linhas, medida }: { linhas: LinhaQuebra[]; medida: 
       <CabecalhoCard
         id="titulo-categorias"
         titulo="O que mais se pede"
-        subtitulo={
-          medida === 'fila'
-            ? 'Em aberto hoje, por categoria revisada.'
-            : medida === 'abertosPeriodo'
-              ? 'Saíram no período e seguem em aberto, por categoria revisada.'
-              : `${porRetorno ? 'Executados' : 'Saídas'} no período por categoria revisada.`
-        }
       />
       <div className="px-3 pt-2 pb-3">
         {ordem.length === 0 ? (
@@ -356,7 +349,7 @@ export function Categorias({ linhas, medida }: { linhas: LinhaQuebra[]; medida: 
             )}
             {domina && (
               <p className="border-t border-line px-2 pt-3 pb-1 text-xs text-ink-2">
-                Demais categorias · <span className="numeros">{numero(somaDemais)}</span> ({pct(somaDemais, totalMedida)}) — escala própria
+                Demais categorias · <span className="numeros">{numero(somaDemais)}</span> ({pct(somaDemais, totalMedida)}) em escala própria
               </p>
             )}
             <ul className={LISTA_BARRAS}>{demais.map(linha)}</ul>
@@ -380,7 +373,6 @@ export function Bairros({
   className?: string
 }) {
   const { filtros, mudar } = useFiltros()
-  const porRetorno = filtros.contarPor === 'retorno'
   const [todos, setTodos] = useState(false)
   const valor = (l: LinhaQuebra) => valorDe(l, medida)
   const ordem = linhas.filter((l) => valor(l) > 0).sort((a, b) => valor(b) - valor(a) || compararTexto(a.nome, b.nome))
@@ -391,13 +383,6 @@ export function Bairros({
       <CabecalhoCard
         id="titulo-bairros"
         titulo="Bairros"
-        subtitulo={
-          medida === 'fila'
-            ? 'Em aberto hoje. Toque num bairro para filtrar.'
-            : medida === 'abertosPeriodo'
-              ? 'Saíram no período e seguem em aberto. Toque num bairro para filtrar.'
-              : `${porRetorno ? 'Executados' : 'Saídas para a rua'} no período. Toque num bairro para filtrar.`
-        }
       />
       <div className="flex flex-1 flex-col px-3 pt-2 pb-3">
         {visiveis.length === 0 ? (
@@ -483,23 +468,12 @@ export function Origens({
   )
 
   let titulo: string
-  let subtitulo: string
+  let subtitulo: string | undefined
   let corpo: ReactNode
   if (!nivelQuem) {
     const ordem = linhas.filter((l) => valor(l) > 0 || l.nome === filtros.origem).sort((a, b) => valor(b) - valor(a))
     const max = Math.max(1, ...ordem.map(valor))
-    const oQue =
-      medida === 'fila'
-        ? 'os pedidos em aberto hoje'
-        : medida === 'abertosPeriodo'
-          ? 'os que saíram no período e seguem em aberto'
-          : porRetorno
-            ? 'os executados do período'
-            : 'as saídas do período'
     titulo = filtros.origem ? `Quem pede · ${filtros.origem}` : 'Quem pede'
-    subtitulo = filtros.origem
-      ? `De onde vieram ${oQue}: esta origem.`
-      : `De onde vieram ${oQue}. Toque para ver as regionais, os vereadores…`
     corpo =
       ordem.length === 0 ? (
         vazio
@@ -536,7 +510,7 @@ export function Origens({
             ? 'Executados no período'
             : 'Saídas do período'
     titulo = `Quem pede · ${filtros.origem}`
-    subtitulo = `${oQue} por ${NOME_DO_QUEM[filtros.origem!] ?? 'nome'}. Toque num nome para filtrar o site todo.`
+    subtitulo = `${oQue} por ${NOME_DO_QUEM[filtros.origem!] ?? 'nome'}.`
     corpo =
       visiveis.length === 0 ? (
         vazio

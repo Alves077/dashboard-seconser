@@ -26,7 +26,7 @@ const ORIGEM_TIPO = { post: 'Aberto pela central / regional', event: 'Aberto pel
 /**
  * Rótulo de seção da ficha: miúdo e maiúsculo, com fio escuro à esquerda (como o nome do bairro na lista de campo) e
  * texto encorpado em ink-2 — um tom abaixo do conteúdo, para marcar a seção sem competir com ela. Antes era cinza-claro
- * e fino, e as seções se confundiam (usuário, 21/10/2026). Sem cor: índigo é só ação.
+ * e fino, e as seções se confundiam (21/10/2026). Sem cor: índigo é só ação.
  */
 const Rotulo = ({ children }: { children: ReactNode }) => (
   <h3 className="mb-2.5 border-l-2 border-ink pl-2 text-[11px] leading-tight font-semibold tracking-[0.5px] text-ink-2 uppercase">{children}</h3>
@@ -35,7 +35,7 @@ const Rotulo = ({ children }: { children: ReactNode }) => (
 /**
  * Seção da ficha. A pilha tem três zonas — o quê (descrição, fotos) · onde (endereço, mapa, perto daqui) · contexto
  * (quem pediu, histórico) — e só a primeira seção de cada zona leva o fio de cima (`fio`); dentro da zona, só espaço.
- * Antes eram 7–8 seções iguais, cada uma com o seu fio: parecia formulário (revisão emil-design-eng, 21/10/2026).
+ * Antes eram 7–8 seções iguais, cada uma com o seu fio: parecia formulário (revisão de 21/10/2026).
  */
 function Bloco({ titulo, children, fio = true }: { titulo: string; children: ReactNode; fio?: boolean }) {
   return (
@@ -70,7 +70,7 @@ function Historico({ servico }: { servico: Servico }) {
             <p className="numeros mt-0.5 text-[13px] text-ink-2">
               {exec !== null ? (
                 <>
-                  Executado em {formatarDia(s.dataRetorno)} — {exec === 0 ? 'no ' : ''}
+                  Executado em {formatarDia(s.dataRetorno)}, {exec === 0 ? 'no ' : 'em '}
                   {diasLevou(exec)}
                   {noPrazo(s) ? ', no prazo' : ', fora do prazo'}
                 </>
@@ -174,7 +174,7 @@ const ITENS_RESTRITOS = [
 /**
  * Descrição, endereço e fotos — só para quem tem acesso. Com acesso, a descrição e as fotos vêm logo depois do
  * problema (é o que a equipe procura ao abrir a ficha; antes ficavam no fim, depois de mapa, vizinhos e histórico —
- * usuário, 20/10/2026) e o endereço completo entra em "Onde". Sem acesso, o cartão "Restrito" fica no fim: primeiro o
+ * 20/10/2026) e o endereço completo entra em "Onde". Sem acesso, o cartão "Restrito" fica no fim: primeiro o
  * que a pessoa pode ver. `onde` diz de qual dos dois lugares o componente está sendo chamado.
  */
 function ParteRestrita({ servico, onde }: { servico: Servico; onde: 'topo' | 'fim' }) {
@@ -248,7 +248,7 @@ function ParteRestrita({ servico, onde }: { servico: Servico; onde: 'topo' | 'fi
 /**
  * Outros pedidos em aberto PERTO deste (até 300 m, qualquer rua): quem abre um pedido vê o que dá para resolver
  * na mesma ida. Pela distância e não pelo nome da rua — avenida/estrada longa tem o mesmo nome a quilômetros
- * (usuário, 17/10/2026). Sem pino, cai para a mesma rua e bairro. Público, como o resto da ficha fora do endereço.
+ * (17/10/2026). Sem pino, cai para a mesma rua e bairro. Público, como o resto da ficha fora do endereço.
  */
 /** Pedidos perto deste (até 300 m; sem pino, mesma rua e bairro): a lista "Perto daqui" e os pontos do mapa */
 function useVizinhos(servico: Servico) {
@@ -289,7 +289,7 @@ function Perto({ servico }: { servico: Servico }) {
       <p className="text-[13px] text-ink-2">
         {abertos.length === 0
           ? `Nenhum outro pedido em aberto ${onde}.`
-          : `${plural(abertos.length, 'outro pedido em aberto', 'outros pedidos em aberto')} ${onde} — dá para resolver na mesma ida.`}{' '}
+          : `${plural(abertos.length, 'outro pedido em aberto', 'outros pedidos em aberto')} ${onde}. Dá para resolver na mesma ida.`}{' '}
         <span className="text-ink-3">
           {plural(noAno, 'pedido', 'pedidos')} {comPino ? 'nesse raio' : 'na rua'} nos últimos 12 meses.
         </span>
@@ -351,7 +351,7 @@ function Conteudo({ servico }: { servico: Servico }) {
   return (
     <>
       {/* o título é o assunto (a categoria), não o número: antes "Serviço 925835" em letra fina era o título e a categoria
-          vinha num bloco à parte, destacada no meio da pilha (usuário, 21/10/2026). O número segue em cima, para quem procura */}
+          vinha num bloco à parte, destacada no meio da pilha (21/10/2026). O número segue em cima, para quem procura */}
       <header className="px-5 pt-5 pb-4 pr-14">
         {/* o número em 15 px (é por ele que a equipe procura e fala do pedido); a origem fica miúda ao lado */}
         <p className="flex flex-wrap items-baseline gap-x-1.5 text-xs text-ink-3">
@@ -360,7 +360,7 @@ function Conteudo({ servico }: { servico: Servico }) {
           {ORIGEM_TIPO[servico.type]}
         </p>
         {/* categoria e situação na mesma linha (o selo quebra para baixo se o nome for longo). A categoria antiga do Colab
-            ("Aberto no Colab como …") saiu da ficha — usuário, 21/10/2026 */}
+            ("Aberto no Colab como …") saiu da ficha em 21/10/2026 */}
         <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-2">
           <Drawer.Title className="text-[20px] leading-snug font-normal tracking-[-0.2px] text-ink">
             {servico.categoria ?? 'Sem categoria revisada'}
@@ -415,7 +415,7 @@ function Conteudo({ servico }: { servico: Servico }) {
           </div>
         )}
         {/* "Como chegar" (rota no Google Maps: google.com/maps/dir/?api=1&destination=lat,lng) foi feito e tirado em
-            20/10/2026 — o usuário pede de volta se as equipes passarem a usar o painel na rua */}
+            20/10/2026: as equipes não usam o painel na rua */}
         {servico.lat !== null && !naPaginaMapa && (
           <Link
             to={destino('/mapa', { servico: servico.chave })}

@@ -1,6 +1,6 @@
 // Mapa pequeno com o pino do serviço (Ficha). Carregado sob demanda: o Leaflet só baixa
 // quando uma ficha com coordenada é aberta.
-// Desde 20/10/2026 (usuário): os outros pedidos em aberto de "Perto daqui" aparecem como pontos mais claros (tocar
+// Desde 20/10/2026: os outros pedidos em aberto de "Perto daqui" aparecem como pontos mais claros (tocar
 // abre a ficha deles) e o botão do canto amplia o mapa em tela cheia ali mesmo, sem ir para a página Mapa.
 import 'leaflet/dist/leaflet.css'
 import { Dialog } from '@base-ui/react/dialog'

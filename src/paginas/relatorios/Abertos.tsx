@@ -1,10 +1,10 @@
 // Serviços em aberto — o mesmo relatório do tratamento_manual/relatorio_abertos.py (PDF de 1 página),
 // seção por seção: contexto, 6 indicadores, composição da fila, distribuição por bairro (ou região),
 // categoria e origem (com os vereadores) e os mais antigos. Não depende do período.
-// Modo "Hoje" (`doDia`, usuário 21/10/2026): o que saiu para a rua no dia — espera e atraso dariam zero, então troca a
+// Modo "Hoje" (`doDia`, 21/10/2026): o que saiu para a rua no dia — espera e atraso dariam zero, então troca a
 // abertura e os indicadores (voltando à rua, lugares atendidos), tira a barra e as colunas de espera e a lista dos mais
 // antigos (a lista do dia é a Lista de campo). Mesmo esqueleto, para a troca de época não mudar as coisas de lugar.
-// Outra época (7/30/90 dias, este ano, um mês; usuário, 21/10/2026): a abertura e os indicadores contam quem saiu nela e
+// Outra época (7/30/90 dias, este ano, um mês; 21/10/2026): a abertura e os indicadores contam quem saiu nela e
 // quantos seguem em aberto, e somem as faixas de espera e o "> 30 dias" que a época não deixa acontecer.
 import { clsx } from 'clsx'
 import { Fragment } from 'react'
@@ -190,7 +190,7 @@ export function RelatorioAbertosFolha({
         ) : (
         <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-6 print:grid-cols-6">
           {/* com época: "Saíram" e "Em aberto · % das saídas" no lugar de "Em aberto · % da cidade" (a cidade é a fila toda,
-              não a época; "Seguem em aberto" quebrava em duas linhas e desalinhava a fileira — usuário, 21/10/2026); "Em atraso" e "Acima de 30 dias" só se a época deixa variar (nos últimos 30 dias "> 30" dá sempre
+              não a época; "Seguem em aberto" quebrava em duas linhas e desalinhava a fileira — 21/10/2026); "Em atraso" e "Acima de 30 dias" só se a época deixa variar (nos últimos 30 dias "> 30" dá sempre
               zero; em setembro "em atraso" dá sempre 100%) — no lugar do que sai, "Mais antigo" */}
           {ep ? (
             <>
@@ -235,7 +235,7 @@ export function RelatorioAbertosFolha({
 
       <SecaoFolha titulo="Distribuição">
         {/* "por região/bairro/rua" na largura toda e categoria + origem lado a lado embaixo — na tela e no papel (antes o
-            papel espremia as três em duas colunas: nomes e títulos quebrando; usuário, 21/10/2026, achou a tela mais agradável) */}
+            papel espremia as três em duas colunas: nomes e títulos quebrando; 21/10/2026: a tela era mais agradável) */}
         <div className="grid grid-cols-1 gap-x-5 gap-y-4 max-sm:[&>*]:min-w-0">
           {/* um lugar só (tudo saiu numa região, por exemplo): a tabela seria uma linha igual ao total — sai; a abertura já diz onde */}
           {r.lugares.length > 1 && (

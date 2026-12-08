@@ -16,7 +16,7 @@ import { textoDiasSelo } from '@/dados/regras'
 import { useFiltros } from '@/filtros/useFiltros'
 import { corRegiao } from '@/lib/cores'
 import { formatarDiaNoAno } from '@/lib/datas'
-import { numero, pct } from '@/lib/formato'
+import { numero } from '@/lib/formato'
 import { useFicha, useHoje, useMidia } from '@/lib/ganchos'
 import { MarcadorChave } from '@/componentes/ui/MarcadorChave'
 
@@ -235,11 +235,6 @@ function Painel({ d, mostrar }: { d: DadosMapa; mostrar: Mostrar }) {
             />
           ))}
         </ul>
-        {d.categorias.length > 0 && (
-          <p className="mt-1 px-0 text-[11px] text-ink-3">
-            {pct(d.categorias[0].total, d.pontos.length)} dos pontos são “{d.categorias[0].nome}”.
-          </p>
-        )}
       </Secao>
     </div>
   )

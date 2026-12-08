@@ -197,7 +197,7 @@ export function desenharAbertos(
     w,
     'Distribuição',
     // "por região/bairro/rua" na largura toda e categoria + origem lado a lado embaixo, como na tela (antes as três
-    // espremidas em duas colunas: nomes e títulos quebrando — usuário, 21/10/2026, achou a tela mais agradável)
+    // espremidas em duas colunas: nomes e títulos quebrando — 21/10/2026: a tela era mais agradável)
     (xi, wi) => {
       // um lugar só: a tabela seria uma linha igual ao total — sai (como na tela)
       if (r.lugares.length > 1) cartao(f, xi, wi, (xd, wd) => {

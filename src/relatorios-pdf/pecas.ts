@@ -12,7 +12,7 @@ export interface Cabecalho {
 
 /**
  * CabecalhoFolha: o título na largura toda (antes dividia a linha com as datas e, com o nome do bairro, quebrava em duas;
- * usuário, 24/10/2026); embaixo, departamento e subtítulo à esquerda e as datas à direita; fio grosso no fim
+ * 24/10/2026); embaixo, departamento e subtítulo à esquerda e as datas à direita; fio grosso no fim
  */
 export function cabecalho(f: Folha, c: Cabecalho) {
   const x = f.x0
@@ -45,7 +45,7 @@ function tituloSecao(f: Folha, x: number, titulo: string) {
 }
 
 /**
- * Quebra de página com sentido (usuário, 20/10/2026: o Mensal saía com metade da página 1 em branco — o bloco
+ * Quebra de página com sentido (20/10/2026: o Mensal saía com metade da página 1 em branco — o bloco
  * seguinte não cabia e pulava inteiro). Bloco PEQUENO (até ~1/3 da página: indicadores, barra, gráfico, tabela de 3
  * linhas) não quebra no meio: vai inteiro para a página seguinte, e o buraco que fica é pequeno. Bloco GRANDE (tabela
  * longa) começa onde está e continua na página seguinte, repetindo o cabeçalho — só não começa com menos que o

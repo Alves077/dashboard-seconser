@@ -1,4 +1,4 @@
-// Textos de número e de dias que a chefia lê — "0 dias" não pode voltar (usuário, 24/10/2026)
+// Textos de número e de dias que a chefia lê — "0 dias" não pode voltar (24/10/2026)
 import { describe, expect, it } from 'vitest'
 import { textoDiasSelo } from '@/dados/regras'
 import {

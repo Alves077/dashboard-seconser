@@ -33,7 +33,7 @@ export function dias(n: number): string {
   return `${numero(n)} ${n === 1 ? 'dia' : 'dias'}`
 }
 
-/** Há quanto tempo está em aberto: "hoje" (saiu hoje — "0 dias" lia estranho; usuário, 24/10/2026), "1 dia", "12 dias" */
+/** Há quanto tempo está em aberto: "hoje" (saiu hoje — "0 dias" lia estranho; 24/10/2026), "1 dia", "12 dias" */
 export function diasEspera(n: number): string {
   return n === 0 ? 'hoje' : dias(n)
 }

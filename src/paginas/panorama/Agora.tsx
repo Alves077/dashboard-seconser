@@ -49,7 +49,7 @@ function BarraEspera({
               tabIndex={-1}
               aria-hidden
               onClick={() => alternar(i)}
-              title={`${FAIXAS_ESPERA[i].rotulo}: ${numero(n)} (${pct(n, total)}) — toque para ver só estes`}
+              title={`${FAIXAS_ESPERA[i].rotulo}: ${numero(n)} (${pct(n, total)})`}
               className={clsx(
                 'h-full cursor-pointer transition-opacity duration-150 ease-out hover:opacity-85',
                 apagada(i) && 'opacity-30',
@@ -97,7 +97,7 @@ function BarraEspera({
 
 /**
  * "Onde estão" os da faixa escolhida: regiões primeiro; tocar numa região mostra os bairros dela (só aqui).
- * Os bairros são só leitura (decisão do usuário, 14/10: filtrar dali embaralhava os filtros e não precisa).
+ * Os bairros são só leitura (14/10: filtrar dali embaralhava os filtros e não precisa).
  * Com uma região já filtrada no site, vai direto aos bairros.
  */
 function OndeEstao({ itens, rotuloFaixa }: { itens: ItemFila[]; rotuloFaixa: string }) {
@@ -193,7 +193,7 @@ export function Agora({ agora, hoje }: { agora: ReturnType<typeof calcularAgora>
             {ignorados.join(' e ')} não se aplica aqui: é a fila de hoje, de qualquer mês.
           </p>
         ) : (
-          <p className="text-xs text-ink-3">Tudo o que está aberto, de qualquer mês — não muda com o período.</p>
+          <p className="text-xs text-ink-3">Tudo o que está aberto, de qualquer mês. Não muda com o período.</p>
         )}
       </div>
 

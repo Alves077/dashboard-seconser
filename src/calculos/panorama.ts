@@ -86,7 +86,7 @@ export interface Indicadores {
 }
 
 /**
- * No prazo (regra de 14/10/2026, decisão do usuário): executados em até 5 dias ÷ (executados + em aberto que
+ * No prazo (regra de 14/10/2026): executados em até 5 dias ÷ (executados + em aberto que
  * já passaram dos 5 dias). Contando pela saída, os meses recentes têm muita coisa em aberto; "entre os
  * executados" deixava de fora justamente os atrasados (set/26: 30,7% → 13,2%, o número real). Contando pelo
  * retorno, tudo já voltou e a conta é a de sempre. O Relatório Mensal mantém a regra do site antigo.

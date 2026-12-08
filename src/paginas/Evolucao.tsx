@@ -3,46 +3,21 @@
 // executado com a fila ao fundo; tempo médio e % no prazo ao longo do tempo; onde a fila cresceu;
 // e o que mudou nas categorias.
 import { clsx } from 'clsx'
-import { useMemo, type ReactNode } from 'react'
+import { useMemo } from 'react'
 import { EstadoErro, Esqueleto } from '@/componentes/estados/Estados'
 import { Card } from '@/componentes/ui/Card'
-import { calcularEvolucao, type Evolucao as Dados } from '@/calculos/evolucao'
+import { calcularEvolucao } from '@/calculos/evolucao'
 import { useBase } from '@/dados/consultas'
-import type { Periodo } from '@/filtros/filtros'
-import { fraseQuando, rotuloComparacao } from '@/filtros/frases'
+import { rotuloComparacao } from '@/filtros/frases'
 import { useFiltros } from '@/filtros/useFiltros'
 import { formatarDiaCurto } from '@/lib/datas'
-import { numero } from '@/lib/formato'
 import { useEntradaSuave, useHoje } from '@/lib/ganchos'
 import { Categorias } from './evolucao/Categorias'
 import { Fluxo, NoPrazo, Tempo } from './evolucao/Graficos'
 import { Indicadores } from './evolucao/Indicadores'
 import { Saldos } from './evolucao/Saldos'
 
-const B = ({ children }: { children: ReactNode }) => <strong className="font-medium text-ink">{children}</strong>
 const POR = { dia: 'por dia', semana: 'em blocos de 7 dias', mes: 'por mês' } as const
-
-// Frase de abertura, curta (17/10/2026): quantos entraram, quantos foram executados e a fila antes → depois.
-// "Entraram" = saídas para a rua (o mesmo número do Panorama); executados contam quem tinha entrado antes.
-function Resumo({ e, periodo }: { e: Dados; periodo: Periodo }) {
-  const { total } = e
-  const quando = fraseQuando(periodo, e.periodo, e.de)
-  const inicio = total.filaInicio
-  return (
-    <p className="text-[15px] leading-relaxed text-ink-2">
-      {quando}, <B>{numero(total.entraram)}</B> entraram na fila e <B>{numero(total.executados)}</B> foram executados
-      {inicio === null ? (
-        <>; seguem em aberto {numero(total.filaFim)}.</>
-      ) : total.filaFim === inicio ? (
-        <>: a fila ficou em {numero(total.filaFim)}.</>
-      ) : (
-        <>
-          : a fila {total.filaFim > inicio ? 'subiu' : 'caiu'} de {numero(inicio)} para <B>{numero(total.filaFim)}</B>.
-        </>
-      )}
-    </p>
-  )
-}
 
 function Carregando() {
   return (
@@ -85,12 +60,9 @@ export function Evolucao() {
 
   return (
     <>
-      <header className="mb-6">
-        <div className="flex flex-wrap items-baseline gap-x-3">
-          <h1 className="text-2xl font-normal tracking-[-0.4px] text-ink">Evolução</h1>
-          {escopo && <span className="text-sm text-ink-2">{escopo}</span>}
-        </div>
-        <div className="mt-2">{e ? <Resumo e={e} periodo={filtros.periodo} /> : !error && <Esqueleto className="h-5 w-2/3" />}</div>
+      <header className="mb-6 flex flex-wrap items-baseline gap-x-3">
+        <h1 className="text-2xl font-normal tracking-[-0.4px] text-ink">Evolução</h1>
+        {escopo && <span className="text-sm text-ink-2">{escopo}</span>}
       </header>
 
       {error ? (
