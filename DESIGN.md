@@ -1,7 +1,7 @@
 ---
 version: 1.0
 name: dip-seconser-design
-description: Sistema visual do dashboard DIP / SECONSER Niterói. Adaptação para painel de dados do DESIGN.md "Stripi-Inspired" (awesome-design-md, MIT) — tinta navy, índigo como única cor de ação, superfícies claras com borda fina, algarismos tabulares — sem o degradê de marketing, com Inter no lugar da Söhne, paleta de gráficos validada para daltonismo, cores de situação, modo escuro completo e regras de celular, carregamento, vazio e erro.
+description: Sistema visual do dashboard DIP / SECONSER Niterói, adaptado para painel de dados a partir do DESIGN.md "Stripe-Inspired" (awesome-design-md, MIT). Texto azul-marinho, índigo como única cor de ação, superfícies claras com borda fina e algarismos tabulares, com Inter no lugar da Söhne, paleta de gráficos conferida para daltonismo, cores de situação, tema escuro próprio e regras para celular, carregamento, vazio e erro.
 
 colors:
   # Ação (botões, links, foco, seleção). Nunca usado em dado de gráfico.
@@ -12,7 +12,7 @@ colors:
   # Tinta
   ink: "#0d253d"              # texto principal (15.6:1)
   ink-secondary: "#273951"    # texto secundário (11.7:1)
-  ink-mute: "#5a6a83"         # legenda/rótulo — ≥ 4,7:1 no fundo, no card e em linha destacada (17/10: era #64748d, 4,49 no fundo)
+  ink-mute: "#5a6a83"         # legenda e rótulo, ≥ 4,7:1 no fundo, no card e em linha destacada (17/10: era #64748d, 4,49 no fundo)
   # Superfícies
   page: "#f6f9fc"             # fundo da página
   card: "#ffffff"             # cards, painéis, tabela
@@ -25,14 +25,20 @@ colors:
   dark-ink: "#e6edf6"         # 14.6:1 sobre dark-card
   dark-ink-secondary: "#a3b1c6" # 7.9:1
   dark-ink-mute: "#8593a9"    # 5.5:1
-  dark-primary: "#8d87ff"     # 5.8:1 — link/ação no escuro
-  # Situação (reservadas — sempre com ícone + texto)
-  status-ok: "#0ca30c"            # OK (retornou)
-  status-andamento: "#fab219"     # Em Atendimento (no prazo)
-  status-risco: "#ec835a"         # Risco elétrico (categoria 7) — destaque
-  status-atraso: "#d03b3b"        # Em Atraso
-  status-ok-text: "#006300"       # texto "OK" sobre branco (a cor de marca não passa 4.5:1 em texto)
-  # Gráficos — paleta categórica (ordem fixa; ver seção Gráficos)
+  dark-primary: "#8d87ff"     # 5.8:1, link e ação no escuro
+  # Situação (reservadas, sempre com ícone e texto)
+  status-ok: "#0ca30c"            # executado (retornou)
+  status-andamento: "#fab219"     # em atendimento (no prazo)
+  status-risco: "#ec835a"         # risco elétrico (marca do serviço, desde 30/11/2026)
+  status-atraso: "#d03b3b"        # em atraso
+  # Texto na cor da situação (a cor cheia não passa 4,5:1 em texto sobre branco)
+  status-ok-text: "#006300"
+  status-andamento-text: "#8a5a00"
+  status-atraso-text: "#b42323"
+  status-risco-text: "#a4461f"
+  # Faixas de espera e de execução (laranja queimado entre o âmbar e o vermelho; não confunde com o risco)
+  faixa-16a30: "#dc6a17"
+  # Gráficos: paleta categórica (ordem fixa; ver seção 3)
   series-1: "#2a78d6"
   series-2: "#eb6834"
   series-3: "#1baf7a"
@@ -168,61 +174,82 @@ components:
     typography: "{typography.caption}"
 ---
 
-# DESIGN.md — Dashboard DIP · SECONSER Niterói
+# DESIGN.md · Dashboard DIP, SECONSER Niterói
 
-Fonte e crédito: adaptado de [`design-md/stripe/DESIGN.md`](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/stripe/DESIGN.md)
-(VoltAgent/awesome-design-md, licença MIT). É uma **inspiração** visual: nada da marca Stripe (nome, logo, degradê,
-fonte proprietária) entra no produto. A identidade é da SECONSER/Prefeitura de Niterói (logo e brasão já usados no site).
+Adaptado do [`design-md/stripe/DESIGN.md`](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/stripe/DESIGN.md)
+(VoltAgent/awesome-design-md, licença MIT). Serviu de inspiração visual. Nada da marca Stripe (nome, logo, degradê,
+fonte paga) entra no produto; a identidade é a da SECONSER e da Prefeitura de Niterói, com o logo que o site já usava.
+
+Os valores dos tokens do topo são os mesmos de `src/estilos.css` (variáveis `--c-*`) e de `src/lib/cores.ts`.
 
 ## 1. Princípios
 
-1. **O dado é o protagonista.** Cards claros, borda fina, tinta navy, uma cor de ação (índigo). Cor de dado só em
-   gráfico e mapa; texto sempre nas cores de tinta.
-2. **Números alinhados.** Toda coluna numérica e eixo usa algarismos tabulares (`font-variant-numeric: tabular-nums`).
-   Números grandes de KPI ficam em Inter 300 com espaçamento negativo — o "ar" do Stripe vem daí.
-3. **Funciona na rua.** O mesmo painel no escritório e no celular, com o mapa visível e toque fácil (seção 6).
-4. **Nunca uma tela "quebrada".** Carregando, vazio, erro e dados desatualizados têm forma própria e ocupam o mesmo
-   lugar do conteúdo (seção 7).
-5. **Acessível por padrão.** Contraste WCAG AA no texto, cor nunca sozinha (ícone + texto), daltonismo validado,
-   teclado e leitor de tela, movimento reduzido respeitado.
+1. O dado vem primeiro. Cards claros com borda fina, texto azul-marinho e uma só cor de ação (índigo). Cor de dado só
+   aparece em gráfico e mapa; texto fica sempre nas cores de tinta.
+2. Números alinhados. Colunas numéricas e eixos usam algarismos tabulares (`font-variant-numeric: tabular-nums`). O
+   valor grande dos indicadores usa Inter 300 com espaçamento negativo.
+3. Serve para a rua. O mesmo painel funciona no escritório e no celular, com toque fácil (seção 6).
+4. A tela nunca fica quebrada. Carregando, vazio, erro e dado desatualizado têm forma própria e ocupam o lugar do
+   conteúdo (seção 7).
+5. Acessível desde o começo: contraste AA no texto, cor sempre acompanhada de ícone ou texto, cores conferidas para
+   daltonismo, uso por teclado e leitor de tela, e respeito a quem pede menos movimento.
 
-**O que saiu do Stripe original e por quê:** o degradê colorido do topo (é marketing; num painel só disputa atenção com
-o dado); Söhne (paga) → **Inter** (variável, servida pelo próprio site via `@fontsource-variable/inter`, sem chamar o
-Google); peso 300 em texto pequeno (ilegível em tabela) → 300 só no valor de KPI; botões só em pílula → pílula para
-ação, retângulo `rounded.sm` para campos e filtros.
+O que ficou de fora do Stripe original: o degradê colorido do topo, que num painel só tira atenção do dado; a Söhne,
+que é paga (no lugar entrou a Inter variável, servida pelo próprio site via `@fontsource-variable/inter`, sem chamar
+o Google); o peso 300 em texto pequeno, que fica ilegível em tabela (aqui o 300 é só para o valor dos indicadores); e o
+botão só em pílula (aqui a pílula é para ação, e campos e filtros usam o canto `rounded.sm`).
 
 ## 2. Cores
 
 ### Interface
+
 | Papel | Claro | Escuro | Uso |
 |---|---|---|---|
 | Página | `page #f6f9fc` | `dark-page #0a1324` | fundo atrás dos cards |
 | Card | `card #ffffff` | `dark-card #111b2e` | cards, tabelas, painel do mapa |
-| Borda | `hairline #e3e8ee` | `dark-hairline #22314d` | 1px em card/tabela; separador |
+| Borda | `hairline #e3e8ee` | `dark-hairline #22314d` | 1px em card e tabela; separador |
 | Texto | `ink #0d253d` | `dark-ink #e6edf6` | títulos, valores |
 | Texto secundário | `ink-secondary #273951` | `dark-ink-secondary #a3b1c6` | descrições |
-| Texto apagado | `ink-mute #5a6a83` | `dark-ink-mute #8593a9` | legendas, eixos — passa AA no fundo, no card e em linha destacada (17/10/2026: o claro era #64748d, 4,49:1 no fundo; 31/10/2026: o escuro era #7d8ba1, 4,3:1 no item escolhido da busca) |
-| Ação | `primary #533afd` | `dark-primary #8d87ff` | botão principal, link, foco, item selecionado |
+| Texto apagado | `ink-mute #5a6a83` | `dark-ink-mute #8593a9` | legendas e eixos; passa AA no fundo, no card e em linha destacada |
+| Ação | `primary #533afd` | `dark-primary #8d87ff` | botão principal, link, foco, item escolhido |
 
-- Índigo é a **única** cor de ação e nunca representa dado.
-- Foco visível em tudo que é clicável: `outline: 2px solid primary; outline-offset: 2px`.
-- Modo escuro é **escolhido** (tokens próprios acima), não uma inversão. Abre **sempre no claro** (mesmo com o sistema no
-  escuro — decisão de 13/10/2026); o escuro só pelo botão de tema (persistido), com script anti-flash no `<head>`.
+O texto apagado já foi mais claro. Em 17/10/2026 o do tema claro era `#64748d` (4,49:1 no fundo), e em 31/10/2026 o do
+escuro era `#7d8ba1` (4,3:1 no item escolhido da busca). Os dois foram escurecidos para passar AA.
 
-### Situação (reservadas)
-| Situação | Cor | Ícone | Onde |
+- O índigo é a única cor de ação e nunca representa dado.
+- Tudo que é clicável tem foco visível: `outline: 2px solid primary; outline-offset: 2px`.
+- O tema escuro tem cores próprias (acima); não é o claro invertido. O site abre sempre no claro, mesmo com o sistema
+  no escuro (decisão de 13/10/2026). O escuro vem só pelo botão de tema, fica guardado no navegador, e um script no
+  `<head>` aplica o tema antes do primeiro desenho para a tela não piscar.
+
+### Situação (cores reservadas)
+
+| Situação | Cor | Texto nessa cor | Ícone |
 |---|---|---|---|
-| OK (retornou) | `status-ok #0ca30c` (texto: `status-ok-text #006300`) | check | KPI, mapa, tabela |
-| Em Atendimento (no prazo) | `status-andamento #fab219` | relógio | idem |
-| Em Atraso | `status-atraso #d03b3b` | alerta | idem |
-| Risco elétrico (cat. 7) | `status-risco #ec835a` | raio | destaque nos abertos |
+| Executado | `status-ok #0ca30c` | `#006300` | check |
+| Em atendimento | `status-andamento #fab219` | `#8a5a00` | relógio |
+| Em atraso | `status-atraso #d03b3b` | `#b42323` | alerta |
+| Risco elétrico | `status-risco #ec835a` | `#a4461f` | raio |
 
-Sempre **ícone + texto**; a cor nunca carrega o significado sozinha (no claro, `andamento` e `risco` ficam abaixo de
-3:1 sobre branco por definição). Essas cores nunca são usadas como "série 4" de um gráfico.
+A cor nunca carrega o significado sozinha: vem sempre com ícone e texto. No tema claro, o âmbar e o laranja do risco
+ficam abaixo de 3:1 sobre branco, por isso o texto usa a versão escura da tabela. Essas cores não são usadas como série
+de gráfico.
 
-## 3. Gráficos (paleta e regras)
+Risco elétrico é uma marca que o tratamento põe no serviço quando a descrição fala de perigo para pessoas (choque, poste
+energizado, fio exposto ou caído, faísca), em qualquer categoria. Até 30/11/2026 era a categoria "Fiação e risco
+elétrico".
 
-Paleta categórica de referência (método dataviz), **validada contra as nossas superfícies** com o validador de paleta
+### Faixas de tempo
+
+As faixas de espera (até 5, 6 a 15, 16 a 30, 31 a 90 e mais de 90 dias) usam a mesma paleta no Panorama, no Mensal e no
+Em aberto, na tela e no PDF: verde para o que está no prazo, depois âmbar, laranja queimado (`#dc6a17`), vermelho e
+vermelho escuro. O laranja queimado entrou em 01/11/2026 porque o anterior ficava parecido demais com o laranja do
+risco. Faixas vizinhas têm luminância bem diferente, para continuarem distintas impressas em preto e branco. As cores
+de cada faixa, de espera, de execução e do Mensal, ficam todas em `src/lib/cores.ts`.
+
+## 3. Gráficos
+
+Paleta categórica de referência (método dataviz), conferida contra as nossas superfícies com o validador de paleta
 (OKLab, protan/deutan, Machado 2009):
 
 | Ordem | Claro | Escuro |
@@ -236,98 +263,108 @@ Paleta categórica de referência (método dataviz), **validada contra as nossas
 | 7 violeta | `#4a3aa7` | `#9085e9` |
 | 8 vermelho | `#e34948` | `#e66767` |
 
-Resultado (12/10/2026): **claro sobre `#ffffff`** — faixa de luminosidade, croma, separação para daltonismo (pior par
-vizinho ΔE 9.1; alvo ≥ 8) e separação normal (19.6; piso 15) aprovados; contraste < 3:1 em água, amarelo e magenta →
-**obrigatório rótulo visível ou tabela** onde aparecerem. **Escuro sobre `#111b2e`** — tudo aprovado.
+Resultado em 12/10/2026, no tema claro sobre `#ffffff`: faixa de luminosidade, croma, separação para daltonismo (pior
+par vizinho ΔE 9,1, com alvo de 8) e separação normal (19,6, com piso de 15) aprovados. Água, amarelo e magenta ficam
+abaixo de 3:1, então onde aparecem o valor precisa estar escrito. No tema escuro sobre `#111b2e`, tudo aprovado.
 
 Regras:
-- **Ordem fixa**, nunca reciclada; a cor segue a entidade (a região "Norte" tem sempre a mesma cor, mesmo filtrada).
-  Mais de 8 séries → "Demais".
-- Mapa e dispersão (qualquer par pode ficar lado a lado): **no máximo 3 cores categóricas**; acima disso, agrupar ou
-  separar em painéis. O mapa colore por **situação** (cores de status), não por região.
-- Magnitude (mapa de calor da Tendência, intensidade): **uma cor só**, claro → escuro (azul).
-- **Nunca dois eixos Y.** O gráfico atual de "entradas × concluídos × saldo acumulado" vira dois gráficos alinhados.
-- Barras finas, cantos de 4px na ponta, 2px de espaço entre segmentos; linha 2px; grade e eixos discretos.
-- Legenda sempre que houver 2+ séries; rótulo direto em até 4; texto e valores na cor de tinta, nunca na cor da série.
-- Tooltip no passar do mouse / toque em todo gráfico; área de acerto maior que a marca.
-- Todo gráfico tem **"ver como tabela"** (acessibilidade e o alívio de contraste acima).
+
+- A ordem das cores é fixa e a cor segue a entidade: a região Norte tem sempre a mesma cor, mesmo filtrada. Com mais
+  de 8 séries, o resto vira "Demais".
+- O mapa colore por situação (as cores reservadas), não por região.
+- Intensidade (por exemplo, as faixas por região no Prazo) usa uma cor só, do azul claro ao escuro.
+- Nunca dois eixos Y. Medidas de escalas diferentes ficam em gráficos separados e alinhados.
+- Barras finas, cantos de 4px na ponta, 2px de espaço entre segmentos; linha de 2px; grade e eixos discretos.
+- Legenda quando há duas séries ou mais. Valores e rótulos ficam na cor do texto, nunca na cor da série.
+- Dica ao passar o mouse ou tocar, com área de toque maior que a marca.
+- Os gráficos de linha têm um resumo e uma tabela escondida para leitor de tela. Os de barra mostram os valores
+  escritos.
 
 ## 4. Tipografia
 
-Inter variável, servida pelo site. Escala no cabeçalho (`typography`). Pesos usados: 300 (só valor de KPI), 400, 500
-(títulos de card, rótulos). Corpo 14px (painel denso); **campos de formulário 16px** (iOS dá zoom abaixo disso).
-Tabelas e eixos com `tabular-nums`; datas no formato `dd/mm/aaaa`, números com separador brasileiro (`16.973`).
+Inter variável, servida pelo próprio site, na escala do topo (`typography`). Pesos usados: 300 (só no valor dos
+indicadores), 400 e 500 (títulos de card e rótulos). O corpo tem 14px, porque o painel é denso; campos de formulário
+têm 16px, porque abaixo disso o iOS dá zoom. Tabelas e eixos usam `tabular-nums`; datas no formato `dd/mm/aaaa` e
+números com o separador brasileiro (`16.973`).
 
 ## 5. Layout e componentes
 
-- Grade: largura máxima 1280px; cards em grade de 12 colunas no desktop, 2 no tablet, 1 no celular.
-- Espaçamento base 8px (tokens `spacing`). Entre cards `spacing.lg` (16px); dentro do card 20px.
-- **Barra superior:** logo + título, navegação das páginas, "atualizado em" (da última carga do Supabase), botões
-  Atualizar e tema; depois do login, "Entrar"/usuário.
-- **Barra de filtros:** uma linha acima do conteúdo, fixa ao rolar. Filtros são estado da **URL** (`?regiao=…&periodo=…`):
-  voltar/avançar funcionam e um link filtrado pode ser compartilhado.
-- **KPI:** rótulo (eyebrow, maiúsculas), valor (kpi-value), variação/explicação em caption. Borda colorida só quando o
-  KPI é uma situação (ex.: Em Atraso).
-- **Tabelas:** cabeçalho fixo, linhas de 44px no toque, zebra sutil opcional, número à direita, texto à esquerda.
-- Elevação: nível 0 (plano) por padrão; nível 1 (`rgba(0,55,112,0.08) 0 1px 3px`) em card; nível 2 só em popover,
-  gaveta e tooltip.
+- Largura máxima de 1280px, com 16px de margem lateral no celular e 24px a partir do tablet.
+- Espaçamento com base de 8px (tokens `spacing`). Entre cards, 16px; dentro do card, 20px.
+- Barra superior no computador, em três colunas: à esquerda o logo e o nome; no centro o menu, com as páginas públicas
+  primeiro e, depois de um traço, as da equipe (com cadeado para quem não entrou); à direita a busca, o selo dos dados,
+  o tema e o botão de entrar ou o usuário. Entre 1024 e 1280px o nome some e a busca fica só com a lupa.
+- O selo dos dados mostra a data e a hora da última carga e abre um painel com os detalhes e o botão de atualizar.
+  Quando o site busca dados novos sozinho, só o ícone gira, para o selo não mudar de largura.
+- Barra de filtros: fica acima do conteúdo e acompanha a rolagem. Os filtros vivem no endereço (`?regiao=…&periodo=…`),
+  então voltar e avançar funcionam e um link filtrado pode ser compartilhado.
+- Indicador: rótulo pequeno em maiúsculas, o valor grande e uma linha de apoio. Borda colorida só quando o indicador é
+  uma situação (por exemplo, em atraso).
+- Tabelas: número à direita, texto à esquerda, linha de 44px no toque.
+- Sombra: nenhuma por padrão; nível 1 (`rgba(0,55,112,0.08) 0 1px 3px`) em card; nível 2 só em popover, gaveta e dica.
 
-## 6. Celular e tablet (skill `mobile-native`)
+## 6. Celular e tablet
 
-- **Áreas de toque ≥ 44 × 44px** em botões, filtros, linhas clicáveis e itens de lista — pensado para uso na rua, com
-  uma mão. Chips podem ter 32px visuais desde que a área de toque tenha 44px.
-- **Filtros no celular viram uma gaveta** (botão "Filtros" com a contagem de filtros ativos, gaveta de baixo para cima
-  com `ease-drawer`); no tablet, a barra quebra em duas linhas.
-- **Mapa visível também no celular** (hoje ele é escondido): altura de ~55% da tela, painel lateral vira lista abaixo.
-  `touch-action` adequado para o mapa não "sequestrar" a rolagem da página (gesto de dois dedos para mover/zoom).
-- `100dvh` no esqueleto da aplicação; `viewport-fit=cover` + `env(safe-area-inset-*)` na barra superior e na gaveta.
-- Hover só com `@media (hover: hover) and (pointer: fine)`; sem `-webkit-tap-highlight-color`;
-  `touch-action: manipulation` nos controles (sem atraso de toque); feedback no toque em ≤ 160ms.
-- Nunca `user-scalable=no` / `maximum-scale=1`.
-- Breakpoints: celular < 640px · tablet 640–1023px · desktop ≥ 1024px.
+- Área de toque de pelo menos 44 × 44px em botões, filtros, linhas clicáveis e itens de lista, pensando em quem usa na
+  rua com uma mão. Um chip pode ter 32px visíveis se a área de toque tiver 44px.
+- Navegação na barra de baixo, com até 5 itens. Sem login são 4 (Panorama, Prazo, Evolução e Vereadores). A equipe
+  tem Panorama, Mapa, Serviços, Relatórios e "Mais", com as outras páginas.
+- No celular os filtros ficam numa gaveta que sobe de baixo (botão "Filtros" com a contagem dos ativos). No tablet a
+  barra de filtros quebra em duas linhas.
+- O mapa também aparece no celular, para a equipe (no site antigo ele ficava escondido).
+- `100dvh` no esqueleto da aplicação; `viewport-fit=cover` e `env(safe-area-inset-*)` na barra superior, na barra de
+  baixo e na gaveta.
+- Hover só com `@media (hover: hover) and (pointer: fine)`; sem o destaque azul do toque
+  (`-webkit-tap-highlight-color`); `touch-action: manipulation` nos controles; resposta ao toque em até 160ms.
+- Nunca `user-scalable=no` ou `maximum-scale=1`.
+- Pontos de quebra: celular abaixo de 640px, tablet de 640 a 1023px, computador de 1024px para cima.
 
-## 7. Estados: carregando, vazio, erro, desatualizado (skill `break-ui`)
+## 7. Estados: carregando, vazio, erro, desatualizado
 
-Os quatro estados usam o **mesmo componente de moldura** do conteúdo que substituem (mesmo card, mesma altura), para
-nada "pular" nem desalinhar a grade.
+Os quatro estados usam a mesma moldura do conteúdo que substituem (mesmo card, mesma altura), para nada pular nem
+desalinhar.
 
-- **Carregando (skeleton):** blocos com a forma final (KPI: rótulo + número; gráfico: eixo + barras; mapa: retângulo
-  com o contorno do painel; tabela: 5 linhas). Cor `hairline` (claro) / `dark-hairline` (escuro), `animate-pulse`.
-  Aparece **só no carregamento inicial e no Atualizar** — filtrar é instantâneo (dados já no navegador) e não pisca.
-  Com `prefers-reduced-motion`, o bloco fica parado. `aria-busy="true"` no container.
-- **Vazio ("nenhum dado encontrado"):** ícone discreto, frase do que aconteceu ("Nenhum serviço com esses filtros"),
-  e uma ação ("Limpar filtros"). Dentro do mesmo card, centralizado, mesma altura do gráfico/tabela. KPI vazio mostra
-  "0" ou "—" (nunca "NaN", "undefined" ou "Infinity").
-- **Erro:** mesmo formato do vazio, com o motivo em linguagem simples ("Não foi possível carregar os dados") e
-  "Tentar de novo". Supabase pausado/fora do ar cai aqui, nunca numa tela branca.
-- **Dados desatualizados:** faixa discreta abaixo da barra superior quando a última carga tiver mais de 2 dias
-  ("Dados de 09/10/2026, 18:42"), cor neutra, sem alarme.
-- Dados extremos que o layout precisa aguentar (testar com a skill `break-ui`): bairro com nome longo, vereador sem
-  foto, contagem com 5+ dígitos, lista com 1 item, mês sem nenhuma saída, região sem abertos.
+- Carregando: blocos com a forma final (indicador com rótulo e número; gráfico com eixo e barras; tabela com 5 linhas),
+  na cor da borda, pulsando. Aparecem só na primeira abertura e no "Atualizar". Filtrar é instantâneo, porque os dados
+  já estão no navegador, e a atualização automática acontece por trás, sem esqueleto. Com pouco movimento pedido, o
+  bloco fica parado. O container recebe `aria-busy="true"`.
+- Vazio: um ícone discreto, a frase do que aconteceu ("Nenhum serviço com esses filtros") e uma ação ("Limpar
+  filtros"), no mesmo card e na mesma altura do gráfico ou da tabela. Indicador vazio mostra "0" ou "—", nunca "NaN",
+  "undefined" ou "Infinity".
+- Erro: o mesmo formato do vazio, com o motivo em palavras simples ("Não foi possível carregar os dados") e "Tentar de
+  novo". Supabase pausado ou fora do ar cai aqui, nunca numa tela branca. Se uma atualização falha e o navegador tem a
+  cópia anterior, o site mostra essa cópia e o selo fica âmbar com "Não atualizou", tentando de novo a cada minuto.
+- Desatualizado: quando a última carga tem 2 dias ou mais, o selo dos dados fica âmbar e mostra há quantos dias, sem
+  alarme.
+- Casos extremos que o layout precisa aguentar (cenário `pior` do modo de desenvolvimento): bairro com nome longo,
+  vereador sem foto, contagem com 5 dígitos ou mais, lista com 1 item, mês sem nenhuma saída, região sem abertos.
 
-## 8. Tabela ↔ mapa
+## 8. Mapa
 
-- Selecionar **região, bairro, categoria ou situação** (em lista, legenda, barra de gráfico ou linha) aplica o filtro
-  e o mapa **reenquadra** nos pontos resultantes. Selecionar **um serviço** (ex.: "mais antigos em atraso") centraliza
-  e destaca o pino, abrindo o popup.
-- Seleção é estado da URL (seção 5) e tem caminho de volta claro (chip "× Bairro: Fonseca" na barra de filtros).
-- Movimento do mapa: `flyTo` curto (≤ 600ms, `ease-in-out`); com movimento reduzido, salto direto.
-- Parte pública: o popup mostra categoria revisada, situação, datas, origem. Parte logada: + descrição e endereço.
+O Mapa é só para a equipe desde 11/11/2026, porque o ponto exato do pedido é dado restrito (ver `docs/SEGURANCA.md`).
 
-## 9. Movimento (skill `emil-design-eng`)
+- Escolher região, bairro, categoria ou situação (numa lista, legenda, barra ou linha) aplica o filtro e o mapa se
+  reenquadra nos pontos que sobraram. Escolher um serviço centraliza e destaca o pino e abre a ficha.
+- Enquanto a pessoa não mexe no mapa, o enquadramento automático é refeito se o tamanho da área mudar (desde 23/11/2026;
+  antes, "Todo o período" abria fora do centro).
+- A escolha fica no endereço (seção 5) e tem volta clara, pelo chip "× Bairro: Fonseca" na barra de filtros.
+- O movimento do mapa é um voo curto de 0,4 s; com pouco movimento pedido, ele salta direto.
 
-- Painel profissional = rápido e discreto. Tudo de interface < 300ms, curvas do cabeçalho (`motion`), nunca `ease-in`.
-- Animar só `transform` e `opacity`; nunca `transition: all`.
-- Botões e itens tocáveis: `scale(0.97)` no `:active` (140ms).
-- Gaveta e popover entram com `opacity` + `scale(0.95)`/`translateY`, nunca de `scale(0)`; popover nasce do gatilho.
-- Nada animado em ação repetida (troca de filtro, navegação por teclado): o dado só aparece.
-- `prefers-reduced-motion`: sem deslocamento; mantém só transições de opacidade/cor.
+## 9. Movimento
+
+- Painel de trabalho pede movimento rápido e discreto. Tudo na interface fica abaixo de 300ms, com as curvas do topo
+  (`motion`), nunca `ease-in`.
+- Anima só `transform` e `opacity`; nunca `transition: all`.
+- Botões e itens tocáveis encolhem para `scale(0.97)` ao pressionar (140ms).
+- Gaveta e popover entram com `opacity` e `scale(0.95)` ou `translateY`, nunca de `scale(0)`; o popover nasce do botão
+  que o abriu.
+- Ação repetida (trocar filtro, navegar pelo teclado) não anima: o dado só aparece.
+- Com `prefers-reduced-motion`, nada se desloca; ficam só as transições de opacidade e cor.
 
 ## 10. Não fazer
 
 - Degradê decorativo, sombra em texto, segunda cor de ação.
-- Cor de status como cor de série, ou cor de série em texto.
-- Gráfico de dois eixos Y; arco-íris em escala de magnitude.
-- Skeleton em toda troca de filtro; tela branca em erro; "NaN"/"undefined" na tela.
-- Texto abaixo de 12px; campo abaixo de 16px; alvo de toque abaixo de 44px.
-- Esconder o mapa no celular.
+- Cor de situação como cor de série, ou cor de série em texto.
+- Gráfico com dois eixos Y; arco-íris para intensidade.
+- Esqueleto a cada troca de filtro; tela branca em erro; "NaN" ou "undefined" na tela.
+- Texto abaixo de 12px, campo abaixo de 16px, área de toque abaixo de 44px.
