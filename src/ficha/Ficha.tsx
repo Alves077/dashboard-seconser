@@ -220,7 +220,7 @@ function ParteRestrita({ servico, onde }: { servico: Servico; onde: 'topo' | 'fi
           <p className="mt-4 text-[13px] text-ink-2">
             {usuario
               ? 'Sua conta não tem acesso à parte restrita. Fale com o administrador.'
-              : 'Só para usuários autorizados: a descrição pode citar ruas, comércios e pessoas.'}
+              : 'Só para a equipe da DIP.'}
           </p>
           {!usuario && modo === 'supabase' && (
             <Botao variante="primario" tamanho="normal" className="mt-3 w-full" onClick={() => setLoginAberto(true)}>
@@ -289,7 +289,7 @@ function Perto({ servico }: { servico: Servico }) {
       <p className="text-[13px] text-ink-2">
         {abertos.length === 0
           ? `Nenhum outro pedido em aberto ${onde}.`
-          : `${plural(abertos.length, 'outro pedido em aberto', 'outros pedidos em aberto')} ${onde}. Dá para resolver na mesma ida.`}{' '}
+          : `${plural(abertos.length, 'outro pedido em aberto', 'outros pedidos em aberto')} ${onde}.`}{' '}
         <span className="text-ink-3">
           {plural(noAno, 'pedido', 'pedidos')} {comPino ? 'nesse raio' : 'na rua'} nos últimos 12 meses.
         </span>

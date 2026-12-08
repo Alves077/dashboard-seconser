@@ -247,6 +247,35 @@ vermelho escuro. O laranja queimado entrou em 01/11/2026 porque o anterior ficav
 risco. Faixas vizinhas têm luminância bem diferente, para continuarem distintas impressas em preto e branco. As cores
 de cada faixa, de espera, de execução e do Mensal, ficam todas em `src/lib/cores.ts`.
 
+### Comparação com o manual da marca da prefeitura
+
+Conferido em 08/12/2026 contra o [manual da marca da Prefeitura de Niterói](https://www.niteroi.rj.gov.br/wp-content/uploads/arquivos/manual%20marca%20prefeitura%20niteroi.pdf)
+(dezembro de 2023, assinatura "Niterói. O futuro é agora"). O manual trata do logotipo: paleta, fonte, área de respiro,
+tamanho mínimo e usos proibidos. Não traz regra para tela, botão ou fundo de sistema digital.
+
+| Cor do manual | Contraste com branco | Cor mais próxima no painel |
+|---|---|---|
+| Azul `#1F7EC2` | 4,4:1 | série 1 dos gráficos `#2a78d6` |
+| Laranja `#EE7219` | 3,0:1 | série 2 `#eb6834` e faixa `#dc6a17` |
+| Dourado `#F6C315` | 1,6:1 | em atendimento `#fab219` |
+| Vermelho `#DF2027` | 4,8:1 | em atraso `#d03b3b` |
+| Verde `#009547` | 3,9:1 | executado `#0ca30c` |
+| Amarelo `#FCE102` | 1,3:1 | nenhuma (só no logo) |
+| Preto `#1D1D1B` | 16,9:1 | texto `#0d253d`, azul-marinho |
+
+A paleta de dados e de situação do painel já é vizinha da paleta da marca. A cor que não vem dela é o índigo de ação,
+que aparece pouco: botão principal, link, foco e item escolhido nos filtros e nas chaves.
+
+O índigo ficou, porque nenhuma cor do manual serve para ação sem quebrar outra regra deste documento:
+
+- vermelho, verde e dourado já são cores de situação (atraso, executado, em atendimento), e um botão vermelho seria
+  lido como "atrasado";
+- o azul é quase o azul da série 1, e a cor de ação nunca representa dado; além disso, texto branco sobre ele fica em
+  4,4:1, abaixo do mínimo AA de 4,5:1;
+- amarelo, dourado e laranja não aceitam texto branco.
+
+A única troca possível seria usar o preto da marca nos botões. Ficou registrada como opção, sem uso.
+
 ## 3. Gráficos
 
 Paleta categórica de referência (método dataviz), conferida contra as nossas superfícies com o validador de paleta
@@ -282,7 +311,9 @@ Regras:
 
 ## 4. Tipografia
 
-Inter variável, servida pelo próprio site, na escala do topo (`typography`). Pesos usados: 300 (só no valor dos
+Inter variável, servida pelo próprio site, na escala do topo (`typography`). O manual da prefeitura usa a Gotham
+(Black e Book), que é paga e não entra no site; a parecida gratuita, a Montserrat, é larga demais para tabelas cheias
+de números. Pesos usados: 300 (só no valor dos
 indicadores), 400 e 500 (títulos de card e rótulos). O corpo tem 14px, porque o painel é denso; campos de formulário
 têm 16px, porque abaixo disso o iOS dá zoom. Tabelas e eixos usam `tabular-nums`; datas no formato `dd/mm/aaaa` e
 números com o separador brasileiro (`16.973`).

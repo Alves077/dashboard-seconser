@@ -87,4 +87,26 @@ a seguir a mesma regra da descrição e do endereço.
 
 Arredondar as coordenadas na parte pública foi considerado e descartado.
 
-A auditoria completa de 14/10 não foi refeita depois dessa mudança; a conferência dela é a do mesmo dia, acima.
+## Auditoria de 08/12/2026
+
+Refeita depois do pino restrito (11/11) e da marca `risco_eletrico` (30/11), com o mesmo método da de 14/10.
+
+- `get_advisors` de segurança: os mesmos avisos de antes. As tabelas `privado.acessos` e `privado.sincronizacao_erros`
+  têm RLS sem regra nenhuma, o que é de propósito (ninguém de fora lê nem grava), e a proteção contra senha vazada
+  continua indisponível no plano gratuito (item 1 de "Limites e cuidados").
+- Permissões no banco: as tabelas públicas (`servicos`, `servico_saidas`, `bairros`, `categorias_revisadas`,
+  `vereadores`, `sincronizacoes`) só têm leitura para `anon` e `authenticated`, sem gravação. `servicos_detalhe` e
+  `servico_fotos` só são lidas com login e com `privado.tem_acesso()`. `carga_linhas` só aceita inserção do
+  sincronizador. A `vw_servicos` continua com `security_invoker`. As quatro funções de carga não podem ser chamadas
+  por `anon` nem `authenticated`, e o esquema `privado` não é visível sem login.
+- Colunas públicas: `local` e `tipo_local` só trazem espaços públicos (praças, praias, escadarias, parques, mirantes),
+  e `logradouro_norm` é a rua sem número. Nenhuma tem endereço de casa, descrição ou coordenada.
+- Testes de fora, com a chave pública do site: `servicos_detalhe`, `servico_fotos` e `carga_linhas` negam a leitura
+  (401); inserir, alterar e apagar em tabela pública dá 401; a função `iniciar_carga` dá 401; criar conta dá
+  `signup_disabled`; o GraphQL está desligado e o Storage não tem nenhum bucket.
+- No navegador de quem entrou: o `localStorage` guarda só a sessão do Supabase, e a cópia no IndexedDB tem só as
+  colunas públicas, sem endereço, descrição, coordenada ou foto de serviço.
+- Repositório: nenhum `.env` nem chave secreta no código nem no histórico do git.
+- Dependências: o `npm audit` apontou dois alertas do React Router 8.4 (negação de serviço na renderização no servidor
+  e um desserializador de dados de rota). Nenhum dos dois atinge este site, que roda só no navegador e não usa essas
+  partes, mas a atualização para a 8.5.3 resolveu os dois. Tipos, 57 testes e build passaram depois dela.
