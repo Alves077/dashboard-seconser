@@ -210,7 +210,7 @@
 
 /* Linha tocável (listas, fila, painel do mapa): no celular não há hover, e tocar não dava sinal nenhum até a página
    mudar. Retorno ao toque só com a cor de fundo — numa linha da largura da tela o encolher do `pressionavel`
-   parece tremido (find-animation-opportunities, 17/10/2026). Só cor: vale igual com movimento reduzido. */
+   parece tremido (revisão das animações, 17/10/2026). Só cor: vale igual com movimento reduzido. */
 @utility tocavel {
   transition: background-color 100ms ease;
   &:active:not(:disabled) {

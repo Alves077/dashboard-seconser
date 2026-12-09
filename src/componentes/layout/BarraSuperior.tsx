@@ -116,7 +116,7 @@ function StatusDados() {
               <div>
                 <dt className="text-xs text-ink-3">Fonte</dt>
                 <dd className="text-ink">
-                  {modo === 'local' ? 'Retrato local do banco (desenvolvimento), parte restrita liberada' : 'Banco da DIP, sincronizado uma vez por dia'}
+                  {modo === 'local' ? 'Retrato local do banco (desenvolvimento), parte restrita liberada' : 'Banco da DIP, atualizado a cada 15 min no horário de trabalho'}
                 </dd>
               </div>
               {impossiveis.length > 0 && (

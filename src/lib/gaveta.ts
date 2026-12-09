@@ -31,7 +31,7 @@ export function trocarComTransicao(direcao: 'gaveta-entra' | 'gaveta-volta', alv
 /**
  * Troca do que se vê que NÃO passa pela URL (chave das listas do Panorama, faixa de espera): o mesmo esmaecer de
  * 160 ms da troca de filtro (estilos.css, ::view-transition-old/new(root)), sem deslizar — antes trocava seco
- * enquanto o filtro esmaecia (find-animation-opportunities, 17/10/2026). Sem View Transitions: troca direta.
+ * enquanto o filtro esmaecia (revisão das animações, 17/10/2026). Sem View Transitions: troca direta.
  */
 export function trocarComEsmaecer(trocar: () => void) {
   if (!document.startViewTransition) {
