@@ -24,7 +24,7 @@ function StatusDados() {
   const anterior = !!data?.copiaAnterior
   // buscando sem nada na tela (1ª abertura): diz por escrito. Com dados na tela (atualização automática, a cada carga),
   // só o ícone gira e o texto do estado fica: antes "Atualizando…" alargava o selo ~85 px e empurrava o Buscar para a
-  // esquerda a cada 30 min (revisão de interface, 05/11/2026)
+  // esquerda a cada carga (revisão de interface, 05/11/2026)
   const carregando = isFetching && !data
   const impossiveis = data?.datasImpossiveis ?? []
   const { modo } = useSessao()

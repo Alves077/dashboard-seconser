@@ -70,7 +70,7 @@ Outras coisas que o site faz:
 ## Dados
 
 ```
-Colab → banco da SECONSER (MySQL) → tratamento → sincronização (a cada 30 min no horário de trabalho) → Supabase → este site
+Colab → banco da SECONSER (MySQL) → tratamento → sincronização (a cada 15 min no horário de trabalho, só quando a planilha mudou) → Supabase → este site
 ```
 
 A parte pública dos dados não tem nada pessoal e qualquer visitante a lê. Descrição, endereço, ponto no mapa e fotos
